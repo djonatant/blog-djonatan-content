@@ -3,6 +3,47 @@
   "updated": "7 de dezembro de 2026",
   "articles": [
     {
+      "id": "shared-kiro-crew",
+      "cat": "Software",
+      "title": "Shared Kiro Crew: a AWS quer que a tua equipa partilhe um só agente de IA",
+      "dek": "A AWS anunciou no re:Invent 2026 as Shared Kiro Crews: um espaço de trabalho partilhado onde uma equipa inteira usa o mesmo agente de código, com a mesma memória, as mesmas skills e os mesmos horários. Uma correção feita por um developer vira uma skill para todos — mas a memória partilhada também partilha os erros.",
+      "desc": "AWS Shared Kiro Crew no re:Invent 2026: uma equipa, um agente de código partilhado, com memória, skills e horários comuns. Como funciona, o que delegar e as ressalvas.",
+      "date": "7 de dezembro de 2026",
+      "read": "6 min",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/shared-kiro-crew.svg",
+      "alt": "Ilustração minimalista: três developers ligados por linhas a um círculo central azul que representa a memória partilhada da equipa",
+      "sourceName": "AWS Builder Center — “Kiro Shared Crews: AI Agents for Development Teams”, 4 de dezembro de 2026",
+      "sourceUrl": "https://builder.aws.com/content/3MzhUU39lFdDeaFUSJwcZ7ZUzXg/kiro-shared-crews-ai-agents-for-development-teams",
+      "body": [
+        "<p>Na keynote de developers do re:Invent 2026, a 30 de novembro em Las Vegas, a AWS anunciou três coisas: o Amplify reconstruído, o Project C2 — a IA que prova que o código está certo — e as Shared Kiro Crews. O Project C2 já teve direito a artigo neste blog. Agora é a vez da ideia mais subtil das três: em vez de cada developer ter o seu próprio agente de código, a equipa inteira passa a partilhar um só.</p>",
+        "<p>A lógica é simples de perceber para quem já trabalhou numa equipa com agentes de IA. Cada developer tem o seu assistente, o seu contexto e as suas instruções. Quando um engenheiro sénior ensina uma coisa útil ao assistente — como se faz o deploy, que convenções a equipa segue, que biblioteca se prefere — esse conhecimento fica preso a essa conversa. O colega ao lado tem de ensinar tudo outra vez ao seu próprio assistente. A AWS descreve o problema com uma imagem direta: o mesmo engenheiro sénior a explicar o mesmo processo de deploy a cinco assistentes diferentes.</p>",
+        "<h2>O que é uma Shared Kiro Crew</h2>",
+        "<p>Uma Shared Kiro Crew é um espaço de trabalho persistente de agentes de IA, partilhado por uma equipa de desenvolvimento. Em vez de cada pessoa manter um conjunto separado de conhecimento e instruções do agente, todos trabalham com a mesma crew. A crew mantém memória partilhada, skills reutilizáveis, horários, ferramentas ligadas e o contexto das tarefas em curso. E aprende com a equipa: quando um engenheiro corrige o agente durante uma revisão de código, essa correção pode tornar-se uma skill reutilizável para o resto da equipa. O próximo developer beneficia desse conhecimento sem repetir as mesmas instruções.</p>",
+        "<p>Há um detalhe que muda o alcance da ideia: a crew não está presa ao agente da AWS. Por baixo, pode correr o Kiro, o Claude Code, o Codex ou outro agente de código suportado — com a mesma memória, as mesmas skills e os mesmos horários. O próprio Kiro Crew é open source, sob licença Apache 2.0, e corre na máquina da equipa; a crew partilhada configura-se na consola da AWS e precisa do IAM Identity Center. As memórias do Kiro passam ainda a acompanhar o developer entre clientes e dispositivos, por isso a próxima tarefa começa do que o Kiro já aprendeu.</p>",
+        "<h2>O que se pode delegar a uma crew</h2>",
+        "<p>A AWS sugere que se dê à crew uma responsabilidade permanente, e não uma tarefa avulsa: uma crew de revisão de código, uma crew de dependências, uma crew de plantão. São três exemplos que valem a pena concretizar.</p>",
+        "<h3>1. Revisão de código</h3>",
+        "<p>A crew pode rever pull requests com as preferências e práticas da equipa: testes em falta, padrões de código inconsistentes, documentação em falta, violações das convenções do projeto. O objetivo é tornar as revisões mais consistentes. Mas os comentários gerados por IA continuam a precisar de ser verificados por developers — a revisão automática é um primeiro par de olhos, não o veredito.</p>",
+        "<h3>2. Atualizações de dependências</h3>",
+        "<p>A manutenção de dependências é outro trabalho repetitivo que se pode entregar à crew de forma contínua. O agente ajuda a identificar atualizações e a trabalhar as mudanças e os testes associados. Os developers continuam a rever a compatibilidade e os resultados dos testes antes de aceitar as mudanças — a crew faz o trabalho pesado, a equipa mantém a decisão.</p>",
+        "<h3>3. Investigação de alertas</h3>",
+        "<p>O caso mais interessante para quem faz DevOps: a aplicação gera um alerta enquanto a equipa está fora. A crew partilhada pode investigar o problema, recolher os logs disponíveis, rever as mensagens de erro, identificar os serviços afetados e examinar as mudanças recentes — e preparar um resumo da investigação. A equipa revê depois as conclusões e decide o que fazer. O fluxo exato depende das ferramentas e das permissões configuradas para a crew.</p>",
+        "<h2>Governação: quem manda no agente?</h2>",
+        "<p>Dar a vários developers acesso ao mesmo agente levanta uma pergunta óbvia: como se controla o que o agente pode fazer? A AWS responde com três separações. Primeiro, a crew tem identidade própria: os pull requests criados por ela levam a identidade da crew. Segundo, as permissões são controladas pelos administradores — juntar mais pessoas à equipa não alarga automaticamente o que a crew pode aceder. Terceiro, cada crew tem o seu próprio orçamento de inferência, o que ajuda a gerir o uso de IA separadamente das quotas individuais. E há responsabilização: pedidos, correções e aprovações ficam associados às pessoas que os fizeram. Partilhar uma crew não anula as regras de aprovação do repositório: as pessoas continuam a decidir o que é aprovado e fundido.</p>",
+        "<p>Para empresas, a AWS anunciou ainda a Kiro Governance Language, que permite definir políticas como código — que modelos, ferramentas e servidores MCP os agentes podem usar — com aplicação em todo o lado: IDE, CLI, web e Crew. Junta-se telemetria quase em tempo real, enviada como registos OpenTelemetry para as plataformas de monitorização que a equipa já usa. O uso e o custo dos agentes passam a ser mais uma parte da visibilidade operacional da organização.</p>",
+        "<h2>As ressalvas honestas</h2>",
+        "<p>Vale a pena ler o anúncio com o mesmo cuidado que ele recomenda para o código. A memória partilhada é a funcionalidade e o risco ao mesmo tempo: quando um developer corrige o agente, toda a gente beneficia — mas quando o agente aprende uma coisa errada, o erro espalha-se pela equipa inteira. As skills são ficheiros que os membros autorizados podem ler, editar ou reformar, por isso devem ser revistas como código, e não tratadas como uma coleção invisível de instruções. Nesta versão, todas as pessoas adicionadas a uma crew partilhada têm o mesmo acesso à máquina da crew: ainda não há permissões por pessoa. E cada crew tem o seu próprio lugar pago, faturado à crew e não às pessoas — a página de preços do Kiro lista o Pro a 20 dólares por mês com 1.000 créditos. Por fim, a AWS não clarificou se este lançamento é uma preview ou disponibilidade geral, por isso o estado exato fica por confirmar.</p>",
+        "<h2>O que isto significa para quem programa</h2>",
+        "<p>Três ideias ficam, mesmo para quem nunca vai tocar numa Kiro Crew:</p>",
+        "<p><strong>Primeiro: o conhecimento da equipa é infraestrutura.</strong> As convenções de uma equipa — padrões de código, práticas de migração de base de dados, formatos de resposta da API — deixam de viver só na cabeça das pessoas e passam a viver num sítio partilhado e versionável. Vale a pena escrever essas convenções como skills, mesmo sem nenhuma ferramenta nova.</p>",
+        "<p><strong>Segundo: dá responsabilidades, não tarefas.</strong> A diferença entre pedir ao agente para rever um pull request e ter uma crew de revisão é a mesma que existe entre um script e um serviço: continuidade, memória e alguém responsável pelo resultado. É um padrão que se aplica a qualquer equipa que use agentes.</p>",
+        "<p><strong>Terceiro: governação antes de escala.</strong> Um agente que investiga um problema de produção não deve ter automaticamente permissão para modificar a infraestrutura de produção. Identidade própria, permissões de menor privilégio e aprovação humana para mudanças sensíveis são a base — com ou sem Kiro.</p>",
+        "<p>Se a tua equipa está a construir produtos com PHP, Node.js, TypeScript ou Go e quer pôr agentes de IA a trabalhar sem perder o controlo — é exatamente o tipo de trabalho que faço em <a href=\"https://djonatan.online\">djonatan.online</a>. Vê também os meus projetos em <a href=\"https://portfolio.djonatan.online\">portfolio.djonatan.online</a>.</p>",
+        "<h2>Fontes</h2>",
+        "<ul><li>AWS Builder Center — “Kiro Shared Crews: AI Agents for Development Teams”, 4 de dezembro de 2026: <a href=\"https://builder.aws.com/content/3MzhUU39lFdDeaFUSJwcZ7ZUzXg/kiro-shared-crews-ai-agents-for-development-teams\" target=\"_blank\" rel=\"noopener\">https://builder.aws.com/content/3MzhUU39lFdDeaFUSJwcZ7ZUzXg/kiro-shared-crews-ai-agents-for-development-teams</a></li><li>AWS Builder Center — “Amplify Reborn, Kiro Crews, and a Bug Hunter”, 1 de dezembro de 2026: <a href=\"https://builder.aws.com/content/3MsGiCvXlgAh6do1fFcYwkSSTtp/amplify-reborn-kiro-crews-and-a-bug-hunter\" target=\"_blank\" rel=\"noopener\">https://builder.aws.com/content/3MsGiCvXlgAh6do1fFcYwkSSTtp/amplify-reborn-kiro-crews-and-a-bug-hunter</a></li><li>DEV — “Shared Kiro Crew: One Agent Workspace for a Team, Setup, Limits and Cost”: <a href=\"http://dev.to/damogallagher/shared-kiro-crew-one-agent-workspace-for-a-team-setup-limits-and-cost-29ne\" target=\"_blank\" rel=\"noopener\">http://dev.to/damogallagher/shared-kiro-crew-one-agent-workspace-for-a-team-setup-limits-and-cost-29ne</a></li><li>EveryDev.ai — “Weekly AI Dev News Digest: November 28 – December 4, 2026”, 5 de dezembro de 2026: <a href=\"https://www.everydev.ai/p/news-weekly-ai-dev-news-digest-november-28-december-4-2026\" target=\"_blank\" rel=\"noopener\">https://www.everydev.ai/p/news-weekly-ai-dev-news-digest-november-28-december-4-2026</a></li></ul>"
+      ]
+    },
+    {
       "alt": "Ilustração minimalista: janela de código Python com um visto de verificação azul",
       "body": [
         "<p>Em 1 de dezembro de 2026, a Astral anunciou o ty 1.0, a primeira versão estável do seu verificador de tipos para Python — e fê-lo com a validação mais forte que uma ferramenta de programador pode ter: o ty já é o verificador de tipos padrão na OpenAI, a cobrir “muitos milhões de linhas de código Python crítico”, com uma mediana de 24x mais velocidade e 73% menos memória de pico depois da migração. A Astral, a equipa por trás do gestor de pacotes uv e do linter Ruff, diz que o ty está pronto para recomendar a todos os utilizadores em produção.</p>",
@@ -519,6 +560,11 @@
   ],
   "radar": [
     {
+      "url": "https://builder.aws.com/content/3MzhUU39lFdDeaFUSJwcZ7ZUzXg/kiro-shared-crews-ai-agents-for-development-teams",
+      "title": "Shared Kiro Crew: uma equipa, um agente, uma memória",
+      "text": "A AWS anunciou no re:Invent 2026 as crews partilhadas do Kiro: memória, skills e horários comuns para toda a equipa. Lê o artigo completo em destaque."
+    },
+    {
       "url": "https://astral.sh/blog/ty-1.0",
       "title": "Astral lança ty 1.0, verificador de tipos Python em Rust e já padrão na OpenAI",
       "text": "O ty 1.0 já é o verificador padrão na OpenAI: mediana de 24x mais rápido e 73% menos memória. Lê o artigo completo em destaque."
@@ -552,11 +598,6 @@
       "url": "https://turbo.gadgets360.com/en/ai/perplexity-ai-comet-browser-is-now-available-to-all-users-for-free-features-details-news-9388657",
       "title": "Comet, o browser com IA da Perplexity, ficou gratuito para todos",
       "text": "O browser agentic da Perplexity deixou de ser pago e abriu a toda a gente."
-    },
-    {
-      "url": "https://giseldo.github.io/post/2026-12-01-noticias-ia-clipstral-seguranca-colaboracao/",
-      "title": "Anthropic adia o treino do próximo modelo por seis semanas",
-      "text": "O pré-treino, previsto para novembro, só arranca em janeiro."
     }
   ]
 }
