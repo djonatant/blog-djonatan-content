@@ -3,6 +3,52 @@
   "updated": "7 de dezembro de 2026",
   "articles": [
     {
+      "id": "aws-project-c2",
+      "cat": "Software",
+      "title": "AWS Project C2: a IA que prova que o teu código está certo — e já encontrou mais de 800 bugs",
+      "dek": "A AWS anunciou no re:Invent 2026 o Project C2, que junta modelos de linguagem a provas matemáticas para caçar os bugs de concorrência que nem os modelos mais avançados conseguem ver. Já encontrou mais de 800 defeitos em 22 projetos open source — mas ainda só está em acesso limitado.",
+      "desc": "A AWS anunciou o Project C2 no re:Invent 2026: LLMs com o provador Lean para caçar bugs de concorrência. Já encontrou 800+ defeitos em 22 projetos open source.",
+      "date": "7 de dezembro de 2026",
+      "read": "6 min",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/aws-project-c2.svg",
+      "alt": "Ilustração minimalista: janela de código com caminhos que convergem para um visto de verificação azul",
+      "sourceName": "AWS / About Amazon — “Project C2: new AWS technique spots the rare bugs the most advanced models miss”, 30 de novembro de 2026",
+      "sourceUrl": "https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss",
+      "body": [
+        "<p>Em 30 de novembro de 2026, na keynote de developers do re:Invent 2026 em Las Vegas, a AWS anunciou o Project C2 — Project Code Confidence — uma ferramenta que vira ao contrário a forma como os agentes de IA tratam bugs: em vez de pedir ao modelo que adivinhe onde está o defeito, pede-lhe que leia o código e a documentação para perceber o que o sistema devia fazer, e entrega a verificação a uma prova matemática. O resultado anunciado: mais de 800 bugs encontrados em 22 projetos open source, incluindo nove defeitos de thread-safety numa biblioteca de profiling em Rust muito usada — um deles capaz de fazer crashar uma thread de relatórios e perder dados.</p>",
+        "<p>O anúncio chega num momento em que os agentes de programação escrevem cada vez mais código — e em que a pergunta incómoda deixou de ser “o modelo escreve código bom?” para passar a ser “como sabemos que o código está certo?”. O Project C2 é a resposta da AWS: não um modelo maior, mas uma combinação de modelo com raciocínio automatizado, aquilo a que a empresa chama “IA neurossimbólica”.</p>",
+        "<h2>O problema: os bugs mais raros são os mais caros</h2>",
+        "<p>Os bugs que o Project C2 caça vivem sobretudo no código de concorrência — o código que corre quando várias coisas acontecem ao mesmo tempo. O problema é combinatório: uma única ronda do protocolo de consenso Paxos, entre três máquinas, já admite mais de 90.000 ordenações possíveis de eventos; juntem-se pacotes perdidos, retries e duplicados, e o número explode. Nenhum humano — e nenhum modelo — consegue percorrer essa lista. A AWS usa uma imagem simples: baralhar um baralho de cartas produz quase sempre uma ordenação que ninguém viu antes, porque um baralho tem cerca de 8×10<sup>67</sup> permutações possíveis.</p>",
+        "<p>E a escala transforma o raro em rotina: a AWS recorda que, em 2015, um erro de “uma em um milhão” já disparava algumas vezes por segundo na sua infraestrutura; hoje, a mesma classe de erro dispara milhares de vezes por segundo. Estes defeitos concentram-se ainda num sítio específico: o código que trata erros e falhas — o código que corre raramente, mas que importa imenso quando corre. Não são, na maioria, vulnerabilidades de segurança: são defeitos de fiabilidade. Mas um caminho de falha errado pode perder dados ou deitar abaixo um sistema inteiro.</p>",
+        "<h2>Como funciona: o modelo lê, a matemática prova</h2>",
+        "<p>O Project C2 usa o provador de teoremas Lean — a mesma ferramenta que os matemáticos usam para verificar provas formais — e não tenta percorrer todas as ordenações possíveis. Em vez disso, constrói uma prova, escrita com ajuda do modelo, de que o código se comporta como devia em todas elas. É como provar o teorema de Pitágoras: uma prova cobre todos os triângulos sem ser preciso medir cada um.</p>",
+        "<p>O ciclo de trabalho tem quatro passos:</p>",
+        "<h3>1. Inferir a intenção</h3>",
+        "<p>O modelo lê o código e a documentação que o acompanha — comentários, contratos de API, descrições — e constrói um modelo daquilo que o sistema devia fazer.</p>",
+        "<h3>2. Tentar provar</h3>",
+        "<p>O raciocínio automatizado tenta provar que a implementação corresponde a essa intenção em todos os cenários possíveis. Se a prova falha, há duas hipóteses: ou o modelo da intenção está errado, e o sistema volta atrás para o melhorar, ou há um bug real.</p>",
+        "<h3>3. Confirmar com um teste real</h3>",
+        "<p>Para decidir entre as duas, o Project C2 constrói um teste concreto que reproduz o defeito na implementação real. A prova e o teste funcionam como duas verificações independentes — e é isso que mantém os falsos positivos sob controlo.</p>",
+        "<h3>4. Classificar e corrigir</h3>",
+        "<p>Confirmado o bug, o sistema avalia a severidade e escreve, testa — e até prova a correção de — uma correção proposta.</p>",
+        "<h2>Dois bugs que valem a pena conhecer</h2>",
+        "<p>O primeiro está numa base de dados popular em memória, de código aberto. Depois de uma escrita, o sistema pede ao sistema operativo que descarregue o log para disco; se isso falhar, marca uma flag de erro e recusa novas escritas. Um processo em segundo plano pode tentar de novo e, se conseguir, limpar a flag. Mas, no Linux, o segundo sucesso só garante que os dados escritos depois da falha são duráveis — não os anteriores. Um reboot podia, por isso, perder silenciosamente escritas já confirmadas.</p>",
+        "<p>O segundo vive numa base de dados chave-valor baseada em Raft, muito usada. O líder revoga leases expirados em lotes e só volta a verificar se continua líder uma vez por lote; se perder a liderança a meio de um lote, continua a revogar com dados desatualizados enquanto o novo líder já reatribuiu esses leases. É um bug clássico de “verificar e depois usar” em sistemas distribuídos — e a consequência anunciada é concreta: um cluster podia acabar com dois processadores de pagamentos e cobrar clientes duas vezes.</p>",
+        "<h2>Dez anos de raciocínio automatizado</h2>",
+        "<p>O Project C2 não nasce do nada. A AWS tem um Automated Reasoning Group desde 2016, que transformou ferramentas como o Tiros e o Zelkova em sistemas que os clientes já usam — o IAM Access Analyzer e o Reachability Analyzer — e verificou infraestruturas como o motor de isolamento Nitro. Segundo a empresa, os seus serviços de produção nesta área processam hoje milhares de milhões de consultas por dia. O Project C2 pega uma década desse trabalho e aponta-a ao código aplicacional comum. A AWS diz que já o está a aplicar aos seus próprios serviços, incluindo o Aurora, o DynamoDB, o Elastic Block Store e o EC2 — e que encontrou e corrigiu bugs no Aurora, no DynamoDB e no EC2.</p>",
+        "<h2>As ressalvas honestas</h2>",
+        "<p>Vale ler o anúncio com o cuidado que ele próprio recomenda. O número de 800+ bugs é um número da AWS, sem replicação independente, e os 22 projetos não foram nomeados. O acesso ao Project C2 está limitado a um conjunto restrito de clientes, em preview — a AWS convida os interessados a candidatarem-se ao acesso antecipado — e não há preço nem data de disponibilidade geral anunciados. Segundo a eWeek, os developers submetem um link para o repositório e descrevem os defeitos que querem investigar. E as provas formais só valem tanto quanto o modelo de intenção por trás delas: se a especificação estiver errada, uma prova correta certifica a coisa errada. O Project C2 é um complemento poderoso aos testes e à revisão de código — não um motivo para apagar nenhum dos dois.</p>",
+        "<h2>O que isto significa para quem programa</h2>",
+        "<p>Três ideias ficam, mesmo para quem nunca vai tocar numa prova formal:</p>",
+        "<p><strong>Primeiro: o próximo gargalo dos agentes de código não é escrever — é verificar.</strong> Em 2026, os agentes escrevem código depressa; o que falta é confiança no resultado. Ferramentas que provam comportamento, em vez de só o sugerirem, são o outro lado da mesma moeda — e a AWS, a Anthropic e a OpenAI estão todas a investir nele.</p>",
+        "<p><strong>Segundo: os bugs de concorrência merecem um lugar próprio na tua revisão.</strong> São os mais difíceis de reproduzir, concentram-se nos caminhos de erro e resistem a testes normais. Mapear os caminhos de falha de um módulo concorrente — retries, timeouts, revogação de leases, limpeza de flags de erro — é um exercício que vale a pena mesmo sem nenhuma ferramenta nova.</p>",
+        "<p><strong>Terceiro: prova mais teste é melhor do que prova ou teste.</strong> O detalhe mais elegante do Project C2 é a disciplina de evidência dupla: uma afirmação só vira bug quando há uma prova e um teste concreto que a sustentam. É um padrão que qualquer equipa pode adotar já hoje: não aceites um relatório de bug — humano ou de IA — sem uma reprodução.</p>",
+        "<p>Se a tua equipa está a construir sistemas distribuídos, APIs ou serviços onde a fiabilidade não é negociável — em PHP, Node.js, TypeScript ou Go — é exatamente o tipo de trabalho que faço em <a href=\"https://djonatan.online\">djonatan.online</a>. Vê também os meus projetos em <a href=\"https://portfolio.djonatan.online\">portfolio.djonatan.online</a>.</p>",
+        "<h2>Fontes</h2>",
+        "<ul><li>AWS / About Amazon — Marc Brooker e Soonho Kong, “Project C2: new AWS technique spots the rare bugs the most advanced models miss”, 30 de novembro de 2026: <a href=\"https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss\" target=\"_blank\" rel=\"noopener\">https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss</a></li><li>AWS Builder Center — “Bigger Models Won't Catch the One-in-a-Million Bug: How Project C2 Pairs LLMs With Mathematical Proof”, 1 de dezembro de 2026: <a href=\"https://builder.aws.com/content/3MrImwmD67DxmdPJOZ73a7PBl2B/aws-reinvent-bigger-models-wont-catch-the-one-in-a-million-bug-how-project-c-pairs-llms-with-mathematical-proof\" target=\"_blank\" rel=\"noopener\">https://builder.aws.com/content/3MrImwmD67DxmdPJOZ73a7PBl2B/aws-reinvent-bigger-models-wont-catch-the-one-in-a-million-bug-how-project-c-pairs-llms-with-mathematical-proof</a></li><li>SiliconANGLE — “At re:Invent, AWS accelerates agentic coding with mathematical bug-hunting tools and self-learning agents”, 30 de novembro de 2026: <a href=\"https://siliconangle.com/2026/11/30/at-reinvent-aws-accelerates-agentic-coding-with-mathematical-bug-hunting-tools-and-self-learning-agents/\" target=\"_blank\" rel=\"noopener\">https://siliconangle.com/2026/11/30/at-reinvent-aws-accelerates-agentic-coding-with-mathematical-bug-hunting-tools-and-self-learning-agents/</a></li><li>eWeek — “AWS Turns to Math to Hunt Software Bugs, Says It Found More Than 800”, dezembro de 2026: <a href=\"https://www.eweek.com/news/aws-project-c2-bug-finder/\" target=\"_blank\" rel=\"noopener\">https://www.eweek.com/news/aws-project-c2-bug-finder/</a></li></ul>"
+      ]
+    },
+    {
       "id": "nvidia-nemotron-4",
       "cat": "Inteligência Artificial",
       "title": "NVIDIA Nemotron 4: modelos abertos com até 5x mais throughput para agentes de código",
@@ -431,6 +477,11 @@
     }
   ],
   "radar": [
+    {
+      "url": "https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss",
+      "title": "AWS Project C2: provar o código em vez de adivinhar os bugs",
+      "text": "LLMs mais o provador de teoremas Lean já encontraram 800+ bugs em 22 projetos open source. Lê o artigo completo em destaque."
+    },
     {
       "url": "https://www.morningstar.com/news/globe-newswire/9887519/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
       "title": "NVIDIA Nemotron 4: modelos abertos com até 5x mais throughput para agentes de código",
