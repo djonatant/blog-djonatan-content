@@ -3,6 +3,47 @@
   "updated": "7 de dezembro de 2026",
   "articles": [
     {
+      "alt": "Ilustração minimalista: janela de código Python com um visto de verificação azul",
+      "body": [
+        "<p>Em 1 de dezembro de 2026, a Astral anunciou o ty 1.0, a primeira versão estável do seu verificador de tipos para Python — e fê-lo com a validação mais forte que uma ferramenta de programador pode ter: o ty já é o verificador de tipos padrão na OpenAI, a cobrir “muitos milhões de linhas de código Python crítico”, com uma mediana de 24x mais velocidade e 73% menos memória de pico depois da migração. A Astral, a equipa por trás do gestor de pacotes uv e do linter Ruff, diz que o ty está pronto para recomendar a todos os utilizadores em produção.</p>",
+        "<p>É o segundo capítulo de uma história que este blog tem acompanhado de perto: depois de o Rust conquistar as ferramentas de JavaScript e TypeScript, é a vez de o ecossistema Python trocar as suas ferramentas lentas por reescritas em Rust — e, desta vez, a pressa não é só marketing: há números, há uma migração real numa das maiores bases de código Python do mundo e há um salto de conformidade que importa mais do que a velocidade.</p>",
+        "<h2>O que é o ty</h2>",
+        "<p>O ty é duas coisas num só binário: um verificador de tipos e um language server. Como verificador, corre na linha de comandos e no CI para dizer se o teu código Python respeita os tipos declarados; como language server, dá ao editor navegação de código, completions, code actions, auto-import, inlay hints e ajuda ao passar o rato por cima. Instala-se com <code>uv tool install ty@latest</code>, corre sem instalar com <code>uvx ty check</code>, e tem extensão para o VS Code, integrações para o PyCharm e o Neovim e um playground no navegador para testar num excerto. O projeto tem licença MIT e o desenvolvimento acontece, por agora, dentro do repositório do Ruff.</p>",
+        "<p>A arquitetura foi desenhada à volta da incrementalidade: o ty foi feito para atualizar diagnósticos depressa num editor ou em qualquer processo de longa duração, em vez de voltar a verificar tudo de cada vez. É a mesma obsessão de desempenho que a Astral já tinha mostrado no uv e no Ruff — e a razão pela qual o 1.0 interessa mesmo a quem nunca ouviu falar da Astral.</p>",
+        "<h2>Os números — e o que eles medem</h2>",
+        "<p>Nos benchmarks de linha de comandos da Astral, medidos numa máquina M3 Max sem cache, o ty foi o verificador mais rápido em 16 de 18 projetos do ecossistema: 1,46x mais rápido do que o Pyrefly e 3,56x do que o Zuban, por média geométrica — ambos também escritos em Rust. O README do projeto vai mais longe e fala de 10x a 100x mais rápido do que o mypy e o Pyright.</p>",
+        "<p>Mas o número que mais pesa não vem de um benchmark de laboratório: vem da migração na OpenAI. A Astral diz que o ty é agora o verificador padrão e mais usado na OpenAI, e que a migração deu uma mediana de 24x mais velocidade e uma redução de 73% na memória de pico. São números da Astral, sobre uma base de código privada, sem reprodução independente — e vale a pena lê-los assim. Mas são também o tipo de número que nenhum benchmark sintético consegue fingir: uma equipa que vive de Python, com milhões de linhas em produção, trocou de ferramenta e ficou com ela.</p>",
+        "<h3>Os benchmarks de editor</h3>",
+        "<p>Nos benchmarks de editor, que medem o tempo para atualizar os diagnósticos dos ficheiros abertos depois de uma edição, o ty foi o language server mais rápido em 14 de 17 projetos: 7,73x mais rápido do que o Pyrefly e 3,22x do que o Zuban. É aqui que a velocidade se sente no dia a dia: diagnósticos que aparecem enquanto escreves, sem o atraso que faz os programadores desligarem o verificador.</p>",
+        "<p>A adoção já vinha a crescer antes do 1.0: segundo a Astral, com base nos dados públicos do PyPI, os downloads do ty cresceram 29x entre outubro de 2025 e outubro de 2026, de 1,7 milhões para 49,6 milhões. E numa auditoria de novembro aos 25.000 pacotes PyPI mais descarregados, 11,6% dos repositórios com um verificador de tipos usavam o ty — o terceiro lugar, atrás do mypy e do Pyright.</p>",
+        "<h2>Não é só velocidade: o sistema de tipos é diferente</h2>",
+        "<p>A parte mais interessante do ty não é a velocidade — é a fundação. A maioria dos verificadores de tipos segue um modelo de subtipagem nominal; o ty usa tipagem gradual e teórica de conjuntos: os tipos são tratados como conjuntos de valores, com união, interseção e negação nativas. Na prática, isto permite-lhe adaptar-se à medida que o sistema de tipos do Python evolui, em vez de acumular casos especiais.</p>",
+        "<p>O 1.0 traz um novo resolvedor de genéricos e inferência bidirecional — o ty usa o contexto à volta, como o tipo esperado, para inferir o tipo de uma expressão — e suporte integrado para Pydantic, Django, pytest e attrs. Não há sistema de plugins como o do mypy: o suporte a bibliotecas vem embutido no verificador. Há também <code>ty check --fix</code> para aplicar correções sugeridas automaticamente, ajudantes de migração como <code>ty check --add-ignore</code> e um ficheiro de baseline de diagnósticos, e inferência opcional do tipo de retorno em funções sem anotação.</p>",
+        "<p>E há um número que, para equipas, vale mais do que os 24x: o ty passa agora 95% da suite de conformidade de tipagem do Python, um salto enorme face aos 29% da beta — e bem acima dos 57% do mypy. Um verificador rápido que aceita código incorreto é pior do que um verificador lento que o apanha; a conformidade é o indicador que diz se a velocidade serve para alguma coisa.</p>",
+        "<h2>As ressalvas honestas</h2>",
+        "<p>Vale a pena ler o anúncio com o cuidado que ele próprio recomenda. Os benchmarks são da Astral, sem verificação independente até agora, e os números da OpenAI dizem respeito a uma migração interna que ninguém de fora pode reproduzir. A tabela pública de conformidade, mantida no repositório python/typing, dá uma segunda leitura: numa contagem das suas 146 linhas de teste, o Pyrefly e o Zuban passam todas, enquanto o ty, numa build anterior, passava 138 com 8 parciais — os resultados do ty foram atualizados pela última vez a 23 de novembro de 2026. Ou seja: a direção é clara, mas a liderança absoluta em conformidade ainda não é consensual.</p>",
+        "<p>Há ainda duas ressalvas práticas. Primeiro, o ty não tem o ecossistema de plugins do mypy: se a tua base de código depende de plugins do mypy ou de funcionalidades específicas do Pyright, o ty pode ainda não as replicar — testa contra o teu próprio código antes de trocar. Segundo, a Astral anunciou em março de 2026 um acordo para se juntar à OpenAI como parte da equipa do Codex, o que levanta perguntas legítimas sobre o futuro independente da empresa — embora o ty continue open source, com licença MIT.</p>",
+        "<h2>O que isto significa para quem programa</h2>",
+        "<p>Três ideias ficam, mesmo para quem não escreve Python todos os dias:</p>",
+        "<p><strong>Primeiro: a verificação de tipos deixou de ser um problema de velocidade.</strong> Quando o verificador mais lento demora 50 segundos e o mais rápido pouco mais de 1,5 no mesmo projeto, a verificação passa a poder correr a cada gravação, em cada commit e em cada PR sem ninguém notar. O gargalo muda da ferramenta para a qualidade das anotações.</p>",
+        "<p><strong>Segundo: a conformidade vale mais do que os benchmarks.</strong> Um verificador que corre depressa mas deixa passar erros é uma falsa economia. O salto do ty de 29% para 95% na suite de conformidade é o número que faz do 1.0 uma versão credível — e é o número a acompanhar nas próximas versões, mais do que os múltiplos de velocidade.</p>",
+        "<p><strong>Terceiro: experimentar custa cinco minutos.</strong> Não precisas de migrar nada para ver o resultado: <code>uvx ty check</code> corre o ty sobre o teu projeto sem instalar nada, e o <code>ty check --add-ignore</code> deixa-te adotar o verificador sem ter de corrigir tudo no primeiro dia. Se a tua equipa vive de Python — APIs, automação, dados ou serviços — é o tipo de teste barato que vale a pena fazer esta semana.</p>",
+        "<p>Se a tua equipa está a construir APIs ou serviços onde a fiabilidade não é negociável — em Python, PHP, Node.js, TypeScript ou Go — é exatamente o tipo de trabalho que faço em <a href=\"https://djonatan.online\">djonatan.online</a>. Vê também os meus projetos em <a href=\"https://portfolio.djonatan.online\">portfolio.djonatan.online</a>.</p>",
+        "<h2>Fontes</h2>",
+        "<ul><li>Astral — Charlie Marsh, “ty 1.0”, 1 de dezembro de 2026: <a href=\"https://astral.sh/blog/ty-1.0\" target=\"_blank\" rel=\"noopener\">https://astral.sh/blog/ty-1.0</a></li><li>The CODEW — “Developer Tools Watch: Why Verification, Cost Transparency &amp; Agent Governance Become the New Developer Stack”, 3 de dezembro de 2026: <a href=\"https://www.thecodew.com/2026/12/developer-tools-watch-december-3.html\" target=\"_blank\" rel=\"noopener\">https://www.thecodew.com/2026/12/developer-tools-watch-december-3.html</a></li><li>App Developer Magazine — “App of the Day: ty 1.0, a Rust-Based Python Type Checker”, 1 de dezembro de 2026: <a href=\"https://appdevelopermagazine.com/App-of-the-Day:-ty-1.0-a-Rust-Based-Python-Type-Checker/\" target=\"_blank\" rel=\"noopener\">https://appdevelopermagazine.com/App-of-the-Day:-ty-1.0-a-Rust-Based-Python-Type-Checker/</a></li><li>Practical Dev — “ty 1.0 vs mypy, Pyright and Pyrefly: Read the Benchmarks, Then Migrate in Four Steps”: <a href=\"https://practicaldev-herokuapp-com.freetls.fastly.net/jamilxt/ty-10-vs-mypy-pyright-and-pyrefly-read-the-benchmarks-then-migrate-in-four-steps-9a5\" target=\"_blank\" rel=\"noopener\">https://practicaldev-herokuapp-com.freetls.fastly.net/jamilxt/ty-10-vs-mypy-pyright-and-pyrefly-read-the-benchmarks-then-migrate-in-four-steps-9a5</a></li></ul>"
+      ],
+      "cat": "Software",
+      "date": "7 de dezembro de 2026",
+      "dek": "A Astral, a equipa por trás do uv e do Ruff, lançou o ty 1.0, um verificador de tipos e language server para Python escrito em Rust. Já é o verificador padrão na OpenAI, onde a migração deu uma mediana de 24x mais velocidade e 73% menos memória — e a Astral diz que está pronto para produção.",
+      "desc": "A Astral lançou o ty 1.0, verificador de tipos Python em Rust e já padrão na OpenAI: mediana de 24x mais rápido e 73% menos memória. O que muda, o que os números medem e como experimentar.",
+      "id": "astral-ty-1-0",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/astral-ty-1-0.svg",
+      "read": "6 min",
+      "sourceName": "Astral — “ty 1.0”, 1 de dezembro de 2026",
+      "sourceUrl": "https://astral.sh/blog/ty-1.0",
+      "title": "Astral ty 1.0: o verificador de tipos em Rust que a OpenAI adotou — e é 24x mais rápido"
+    },
+    {
       "id": "aws-project-c2",
       "cat": "Software",
       "title": "AWS Project C2: a IA que prova que o teu código está certo — e já encontrou mais de 800 bugs",
@@ -478,6 +519,11 @@
   ],
   "radar": [
     {
+      "url": "https://astral.sh/blog/ty-1.0",
+      "title": "Astral lança ty 1.0, verificador de tipos Python em Rust e já padrão na OpenAI",
+      "text": "O ty 1.0 já é o verificador padrão na OpenAI: mediana de 24x mais rápido e 73% menos memória. Lê o artigo completo em destaque."
+    },
+    {
       "url": "https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss",
       "title": "AWS Project C2: provar o código em vez de adivinhar os bugs",
       "text": "LLMs mais o provador de teoremas Lean já encontraram 800+ bugs em 22 projetos open source. Lê o artigo completo em destaque."
@@ -511,11 +557,6 @@
       "url": "https://giseldo.github.io/post/2026-12-01-noticias-ia-clipstral-seguranca-colaboracao/",
       "title": "Anthropic adia o treino do próximo modelo por seis semanas",
       "text": "O pré-treino, previsto para novembro, só arranca em janeiro."
-    },
-    {
-      "url": "https://www.gadgets360.com/apps/news/nothing-essential-app-features-for-ear-note-december-8-launch-12401395/amp",
-      "title": "Nothing prepara o seu primeiro dispositivo “AI-native” para 8 de dezembro",
-      "text": "A marca de Carl Pei entra na corrida dos gadgets desenhados de raiz para IA."
     }
   ]
 }
