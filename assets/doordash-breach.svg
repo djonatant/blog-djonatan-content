@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#ffffff"/>
+  <!-- delivery bag -->
+  <g fill="none" stroke="#111111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 190 L500 190 L470 350 L330 350 Z"/>
+    <path d="M340 190 L340 160 Q340 120 400 120 Q460 120 460 160 L460 190"/>
+    <line x1="330" y1="260" x2="470" y2="260"/>
+  </g>
+  <!-- open padlock -->
+  <g fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round">
+    <rect x="370" y="285" width="60" height="48" rx="8"/>
+    <path d="M382 285 L382 268 Q382 248 400 248 Q418 248 418 268"/>
+  </g>
+  <!-- blue alert -->
+  <g>
+    <path d="M585 150 L640 250 L530 250 Z" fill="none" stroke="#2962FF" stroke-width="10" stroke-linejoin="round"/>
+    <line x1="585" y1="185" x2="585" y2="220" stroke="#2962FF" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="585" cy="238" r="6" fill="#2962FF"/>
+  </g>
+  <!-- motion lines -->
+  <g stroke="#2962FF" stroke-width="8" stroke-linecap="round">
+    <line x1="180" y1="150" x2="240" y2="150"/>
+    <line x1="180" y1="200" x2="220" y2="200"/>
+    <line x1="180" y1="250" x2="240" y2="250"/>
+  </g>
+</svg>
