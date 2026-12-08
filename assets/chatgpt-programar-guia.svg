@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Ilustração minimalista: uma janela de chat com um prompt e uma janela de terminal com código, ligadas por uma estrela azul">
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <!-- chat window: prompt -->
+  <g stroke="#111111" stroke-width="4" fill="none" stroke-linecap="round">
+    <rect x="90" y="212" width="360" height="250" rx="14"/>
+    <line x1="90" y1="262" x2="450" y2="262"/>
+    <circle cx="122" cy="237" r="7"/>
+    <circle cx="152" cy="237" r="7"/>
+    <circle cx="182" cy="237" r="7" stroke="#2962FF"/>
+    <line x1="130" y1="312" x2="410" y2="312"/>
+    <line x1="130" y1="344" x2="410" y2="344"/>
+    <line x1="130" y1="376" x2="330" y2="376" stroke="#2962FF"/>
+    <line x1="130" y1="420" x2="410" y2="420"/>
+  </g>
+  <!-- terminal window: code -->
+  <g stroke="#111111" stroke-width="4" fill="none" stroke-linecap="round">
+    <rect x="750" y="212" width="360" height="250" rx="14"/>
+    <line x1="750" y1="262" x2="1110" y2="262"/>
+    <circle cx="782" cy="237" r="7"/>
+    <circle cx="812" cy="237" r="7"/>
+    <circle cx="842" cy="237" r="7" stroke="#2962FF"/>
+    <line x1="790" y1="312" x2="1070" y2="312"/>
+    <line x1="790" y1="344" x2="970" y2="344"/>
+    <line x1="790" y1="376" x2="1070" y2="376" stroke="#2962FF"/>
+    <line x1="790" y1="420" x2="900" y2="420"/>
+  </g>
+  <!-- spark: AI in the middle -->
+  <g fill="#2962FF">
+    <path d="M600 218 L618 302 L702 320 L618 338 L600 422 L582 338 L498 320 L582 302 Z"/>
+  </g>
+  <!-- arrows chat -> spark -> terminal -->
+  <g stroke="#111111" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="470" y1="320" x2="486" y2="320"/>
+    <path d="M478 312 L494 320 L478 328"/>
+    <line x1="714" y1="320" x2="730" y2="320"/>
+    <path d="M722 312 L738 320 L722 328"/>
+  </g>
+  <!-- labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="700" text-anchor="middle">
+    <text x="270" y="540" fill="#111111">O TEU PROMPT</text>
+    <text x="930" y="540" fill="#111111">O CÓDIGO</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" text-anchor="middle">
+    <text x="600" y="540" fill="#2962FF">CODEX</text>
+  </g>
+</svg>

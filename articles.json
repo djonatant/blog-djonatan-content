@@ -3,6 +3,43 @@
  "updated": "8 de dezembro de 2026",
  "articles": [
   {
+   "id": "chatgpt-programar-guia",
+   "cat": "Inteligência Artificial",
+   "title": "Como usar o ChatGPT para programar: guia prático com Codex, prompts e boas práticas",
+   "dek": "O ChatGPT já não é só um chatbot: com o Codex, torna-se um agente que lê o teu código, faz alterações, corre testes e abre pull requests. Neste guia vais instalar o Codex CLI, configurar o AGENTS.md e escrever prompts que produzem código que podes mesmo usar.",
+   "desc": "Aprende a programar com o ChatGPT e o Codex: instalação do CLI, AGENTS.md, prompts eficazes e boas práticas de revisão e segurança.",
+   "date": "8 de dezembro de 2026",
+   "read": "7 min",
+   "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/chatgpt-programar-guia.svg",
+   "alt": "Ilustração minimalista: uma janela de chat com um prompt e uma janela de terminal com código, ligadas por uma estrela azul",
+   "sourceName": "DataCamp — “Tutorial do OpenAI Codex”",
+   "sourceUrl": "https://www.datacamp.com/pt/tutorial/openai-codex",
+   "body": [
+    "<p>Se ainda usas o ChatGPT só para colar um erro e copiar a resposta, estás a usar uma fração do que a ferramenta faz em 2026. O ChatGPT deixou de ser apenas um chatbot que escreve código: com o <strong>Codex</strong>, o agente de programação da OpenAI, ele lê o teu projeto, planeia a alteração, edita vários ficheiros, corre os testes e mostra-te o diff para reveres. E mesmo sem o Codex, a forma como escreves os prompts decide se recebes código útil ou uma resposta genérica que vais apagar a seguir. Neste guia vais aprender a usar os dois — o chat e o agente — com um fluxo de trabalho prático, do primeiro comando à revisão final.</p>",
+    "<p><strong>O que precisas:</strong> uma conta ChatGPT e, para o Codex, um plano pago. O Codex está incluído nos planos pagos do ChatGPT — Plus, Pro, Team e Enterprise — e também está disponível através da API; nos planos Free e Go o acesso é muito limitado. Se só quiseres experimentar o fluxo com o chat, a conta gratuita chega, mas o agente é onde está a diferença. Vais também precisar do Node.js instalado se quiseres usar o Codex no terminal.</p>",
+    "<h2>1. Instalar o Codex CLI</h2>",
+    "<p>A forma mais direta de trabalhar com o agente é o <strong>Codex CLI</strong>, o agente open source que corre no teu terminal, sobre os teus ficheiros locais. Instala-o com o npm:</p>",
+    "<pre><code>npm install -g @openai/codex</code></pre>",
+    "<p>Depois corre <code>codex</code> e inicia sessão com a tua conta ChatGPT. Na primeira execução, o CLI pede-te para escolheres o modelo e as permissões: o modelo predefinido atual é o <strong>GPT-6.2 Sol</strong>, da família GPT-6 lançada em novembro de 2026, e podes confirmar o que está ativo com o comando <code>/status</code> dentro do CLI. Começa com as permissões conservadoras — o agente só escreve dentro do workspace e pede aprovação antes de correr comandos — e só alarga a autonomia quando confiares no fluxo.</p>",
+    "<h2>2. Ensinar o projeto ao agente com um AGENTS.md</h2>",
+    "<p>O passo que separa quem usa o Codex uma vez de quem o usa todos os dias é um ficheiro chamado <strong>AGENTS.md</strong> na raiz do repositório. É aí que defines as convenções do projeto — como compilar, como testar, que estilo seguir — e o agente lê esse ficheiro em todas as tarefas. Sem ele, o Codex adivinha; com ele, segue as tuas regras.</p>",
+    "<pre><code># AGENTS.md\n# Projeto: API de tarefas em Laravel 13\n# - PHP 8.3, Laravel 13, base de dados SQLite em desenvolvimento\n# - Correr os testes com: php artisan test\n# - Estilo: PSR-12; controladores finos, lógica nos serviços\n# - Nunca commitar ficheiros .env nem chaves de API\n# - Todas as respostas da API seguem o formato { \"data\": ... }</code></pre>",
+    "<p>Se ainda não tens um projeto para experimentar, podes montar a base com o <a href=\"https://blog.djonatan.online/?article=api-rest-laravel-13\">guia de API REST em Laravel 13 publicado neste blog</a> — e depois deixar o Codex escrever os testes dessa API.</p>",
+    "<h2>3. Escrever prompts que produzem código útil</h2>",
+    "<p>Um agente é tão bom como a tarefa que lhe dás. “Corrige o login” é vago; “o login devolve 500 quando o e-mail tem um sinal +, reproduz o erro com um teste e corrige sem mudar a resposta dos outros endpoints” é uma tarefa. Um bom prompt tem três partes: <strong>contexto, tarefa e critérios de aceitação</strong>.</p>",
+    "<pre><code>Contexto: API Laravel 13 em routes/api.php, autenticação com Sanctum.\nTarefa: adiciona paginação de 15 itens ao endpoint GET /api/tasks.\nCritérios: manter o formato { \"data\": [...] }; adicionar testes para a página 2; não alterar os outros endpoints.</code></pre>",
+    "<p>Começa por tarefas pequenas e bem definidas — corrigir um bug, gerar testes, adicionar validação — e só depois entrega refactors maiores. Tarefas claras com critérios de aceitação produzem resultados muito melhores do que pedidos vagos, e dão-te uma forma objetiva de verificar o trabalho: corre os testes e confirma que os critérios estão cumpridos.</p>",
+    "<h2>4. Delegar tarefas na nuvem e rever com pull requests</h2>",
+    "<p>Nem tudo precisa de correr no teu terminal. No ChatGPT, o Codex também trabalha na nuvem: ligas o repositório do GitHub, descreves a tarefa e o agente trabalha em segundo plano num sandbox isolado. Quando termina, abre um <strong>pull request</strong> com as alterações para reveres antes de fazer merge. É o fluxo ideal para tarefas longas — por exemplo, gerar a cobertura de testes de um módulo — enquanto continuas a trabalhar noutra coisa. A regra mantém-se: nada entra no teu código sem revisão. Lê o diff, corre os testes localmente e só depois fazes merge.</p>",
+    "<h2>5. Segurança: o que nunca deves dar ao agente</h2>",
+    "<p>Um agente com acesso ao teu projeto é poderoso — e é por isso que as permissões importam. Mantém o sandbox ligado, pede aprovação para comandos que alteram ficheiros fora do projeto e nunca dês ao agente credenciais de produção, chaves de API ou acesso a bases de dados reais. Não coles segredos nem dados de clientes nos prompts: usa dados de exemplo e variáveis de ambiente. E lembra-te de que o código gerado pode ter falhas — incluindo falhas de segurança — por isso revê-lo com o mesmo rigor com que reverias o código de um colega. A propósito, a IA também já é usada para encontrar bugs: a AWS anunciou o <a href=\"https://blog.djonatan.online/?article=aws-project-c2\">Project C2, que combina LLMs com provas formais</a> para caçar defeitos que os modelos sozinhos não apanham.</p>",
+    "<h2>Quando vale a pena — e quando não vale</h2>",
+    "<p>O ChatGPT e o Codex brilham em trabalho repetitivo e bem delimitado: escrever testes, gerar boilerplate, documentar funções, refatorar código simples, explicar código que não escreveste e sugerir correções para erros com mensagens claras. São mais fracos em decisões de arquitetura, em regras de negócio que só existem na tua cabeça e em código que depende de contexto que não está no repositório — aí, o teu trabalho é primeiro escrever esse contexto no AGENTS.md ou no prompt, e só depois delegar. E há tarefas em que o chat chega: uma dúvida rápida de sintaxe ou um exemplo isolado não precisam de um agente.</p>",
+    "<p>O truque não é substituir o teu trabalho, é tirar da frente o trabalho mecânico para ficares com as decisões. Instala o Codex CLI, cria o AGENTS.md do teu projeto, começa por uma tarefa pequena com critérios claros e revê sempre o diff. Se quiseres perceber até onde os agentes já vão, lê também o artigo sobre o <a href=\"https://blog.djonatan.online/?article=chatgpt-dots\">ChatGPT Dots, os agentes sempre ligados da OpenAI</a>. E se prestas serviços como programador, podes ver exemplos de apresentação em <a href=\"https://portfolio.djonatan.online\">portfolio.djonatan.online</a> e os serviços em <a href=\"https://djonatan.online\">djonatan.online</a>.</p>",
+    "<p><strong>Fontes:</strong> <a href=\"https://www.datacamp.com/pt/tutorial/openai-codex\">DataCamp — Tutorial do OpenAI Codex</a>; <a href=\"https://digitaltatva.com/how-to-use-openai-codex/\">DigitalTatva — How to Use OpenAI Codex</a>; <a href=\"https://blakecrosley.com/pt-BR/guides/codex\">Blake Crosley — Codex CLI: a referência técnica definitiva</a>.</p>"
+   ]
+  },
+  {
    "id": "doordash-breach",
    "cat": "Segurança",
    "title": "DoorDash sofre fuga de dados com IA: 273 milhões de utilizadores expostos",
@@ -714,6 +751,11 @@
  ],
  "radar": [
   {
+   "title": "Como usar o ChatGPT para programar: guia prático com Codex",
+   "url": "https://blog.djonatan.online/?article=chatgpt-programar-guia",
+   "text": "Do chat ao agente: instala o Codex CLI, configura o AGENTS.md e escreve prompts com critérios de aceitação. Lê o artigo completo em destaque."
+  },
+  {
    "title": "Como criar uma API REST em Laravel 13: guia passo a passo",
    "url": "https://blog.djonatan.online/?article=api-rest-laravel-13"
   },
@@ -746,11 +788,6 @@
    "url": "https://www.morningstar.com/news/globe-newswire/9887519/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
    "title": "NVIDIA Nemotron 4: modelos abertos com até 5x mais throughput para agentes de código",
    "text": "O Nemotron 4 Super chega no início de 2027; o Nemotron 3.5 Decision, de 8 mil milhões de parâmetros, aterra já em dezembro. Lê o artigo completo em destaque."
-  },
-  {
-   "url": "https://securityonline.info/openssh-default-key-ecdsa-p384/",
-   "title": "OpenSSH troca a chave padrão de Ed25519 para ECDSA P-384",
-   "text": "O ssh-keygen sem argumentos passa a gerar ECDSA P-384, e as assinaturas híbridas pós-quânticas vêm primeiro. Lê o artigo completo em destaque."
   }
  ]
 }
