@@ -1,7 +1,65 @@
 {
   "version": 1,
-  "updated": "7 de dezembro de 2026",
+  "updated": "8 de dezembro de 2026",
   "articles": [
+    {
+      "id": "api-rest-laravel-13",
+      "cat": "Software",
+      "title": "Como criar uma API REST em Laravel 13: guia prático passo a passo",
+      "dek": "Do zero ao primeiro endpoint autenticado: cria o projeto, define as rotas, valida os dados, formata o JSON com API Resources e protege tudo com Sanctum — com o código completo de uma API de tarefas em Laravel 13.",
+      "desc": "Aprende a criar uma API REST em Laravel 13 do zero: rotas, validação, API Resources e autenticação com Sanctum, com código completo.",
+      "date": "8 de dezembro de 2026",
+      "read": "7 min",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/api-rest-laravel-13.svg",
+      "alt": "Ilustração minimalista: um cliente à esquerda e um servidor de API à direita, ligados por quatro métodos HTTP — GET, POST, PUT e DELETE",
+      "sourceName": "MOUHIMEN.DEV — “Laravel 13 REST API Tutorial for Beginners”",
+      "sourceUrl": "https://mouhimen.dev/2026/10/24/laravel-api-tutorial-for-beginners/",
+      "body": [
+        "<p>Se precisas de uma API para alimentar uma app, um frontend em React ou uma integração com outro serviço, o Laravel continua a ser um dos caminhos mais curtos entre a ideia e o primeiro endpoint a responder. Neste guia vais construir uma API REST completa — uma API de tarefas, com criar, listar, ver, atualizar e apagar — em <strong>Laravel 13</strong>, com validação, respostas JSON consistentes e autenticação por token. No fim, ficas com um projeto pronto para crescer.</p>",
+        "<p><strong>O que precisas:</strong> PHP 8.3 ou superior e o Composer instalados. O Laravel 13, lançado a 17 de março de 2026, exige PHP 8.3 ou superior — se ainda estás no Laravel 12, todos os passos funcionam da mesma forma, mas vale a pena começar projetos novos já na versão 13.</p>",
+        "<h2>1. Criar o projeto e ativar as rotas de API</h2>",
+        "<p>Começa por criar o projeto e entrar na pasta:</p>",
+        "<pre><code>composer create-project laravel/laravel tarefas-api\ncd tarefas-api\nphp artisan install:api</code></pre>",
+        "<p>O comando <code>install:api</code> é o passo que quase toda a gente salta: uma aplicação Laravel nova <strong>não traz o ficheiro <code>routes/api.php</code></strong>. Este comando instala o <strong>Laravel Sanctum</strong> — que vamos usar para a autenticação — e cria o ficheiro de rotas. Todas as rotas definidas em <code>routes/api.php</code> recebem automaticamente o prefixo <code>/api</code> e são stateless, isto é, não usam sessões nem cookies.</p>",
+        "<h2>2. Criar o modelo e a migração</h2>",
+        "<p>A nossa API vai gerir tarefas, cada uma com título, descrição e um estado de concluída. Um comando cria o modelo e a migração:</p>",
+        "<pre><code>php artisan make:model Task -m</code></pre>",
+        "<p>Na migração gerada, em <code>database/migrations/xxxx_create_tasks_table.php</code>, define os campos:</p>",
+        "<pre><code>Schema::create('tasks', function (Blueprint $table) {\n    $table-&gt;id();\n    $table-&gt;string('title');\n    $table-&gt;text('description')-&gt;nullable();\n    $table-&gt;boolean('done')-&gt;default(false);\n    $table-&gt;timestamps();\n});</code></pre>",
+        "<p>Depois corre <code>php artisan migrate</code>. O modelo <code>Task</code> fica pronto a usar com o Eloquent, sem mais configuração — e se quiseres proteger os campos contra atribuição em massa, define <code>protected $fillable = ['title', 'description', 'done'];</code> no modelo.</p>",
+        "<h2>3. Rotas e controlador</h2>",
+        "<p>Cria um controlador só com os métodos de API, sem os métodos de vistas <code>create</code> e <code>edit</code>:</p>",
+        "<pre><code>php artisan make:controller TaskController --api</code></pre>",
+        "<p>Em <code>routes/api.php</code>, uma só linha cria os cinco endpoints clássicos do CRUD:</p>",
+        "<pre><code>use App\\Http\\Controllers\\TaskController;\nuse Illuminate\\Support\\Facades\\Route;\n\nRoute::apiResource('tasks', TaskController::class);</code></pre>",
+        "<p>Ficas com <code>GET /api/tasks</code> para listar, <code>POST /api/tasks</code> para criar, <code>GET /api/tasks/{task}</code> para ver uma, <code>PUT/PATCH /api/tasks/{task}</code> para atualizar e <code>DELETE /api/tasks/{task}</code> para apagar. Confirma com <code>php artisan route:list --path=api</code>. Os métodos <code>show</code>, <code>update</code> e <code>destroy</code> recebem a tarefa automaticamente por <em>route model binding</em>: o <code>7</code> em <code>/api/tasks/7</code> transforma-se na tarefa 7 — ou num 404 se ela não existir.</p>",
+        "<h2>4. Validar os dados com Form Requests</h2>",
+        "<p>Nunca confies nos dados que chegam à API. Um Form Request centraliza as regras de validação fora do controlador:</p>",
+        "<pre><code>php artisan make:request StoreTaskRequest</code></pre>",
+        "<pre><code>public function rules(): array\n{\n    return [\n        'title' =&gt; ['required', 'string', 'max:255'],\n        'description' =&gt; ['nullable', 'string'],\n        'done' =&gt; ['boolean'],\n    ];\n}</code></pre>",
+        "<p>No controlador, basta pedir o request validado. Se enviares um <code>POST /api/tasks</code> vazio com o cabeçalho <code>Accept: application/json</code>, o Laravel responde <strong>422</strong> com uma lista de erros — sem um único <code>if</code> no teu código:</p>",
+        "<pre><code>public function store(StoreTaskRequest $request)\n{\n    $task = Task::create($request-&gt;validated());\n\n    return response()-&gt;json($task, 201);\n}</code></pre>",
+        "<h2>5. Formatar a resposta com API Resources</h2>",
+        "<p>Devolver o modelo tal como está funciona, mas acopla a resposta JSON à estrutura da base de dados. Um API Resource define exatamente o que a API devolve:</p>",
+        "<pre><code>php artisan make:resource TaskResource</code></pre>",
+        "<pre><code>public function toArray(Request $request): array\n{\n    return [\n        'id' =&gt; $this-&gt;id,\n        'title' =&gt; $this-&gt;title,\n        'description' =&gt; $this-&gt;description,\n        'done' =&gt; $this-&gt;done,\n        'created_at' =&gt; $this-&gt;created_at,\n    ];\n}</code></pre>",
+        "<p>Depois usa-o no controlador — <code>return new TaskResource($task);</code> para um item e <code>TaskResource::collection(Task::paginate(15));</code> para a lista, que já traz a paginação incluída. Quando precisares de mudar o formato da resposta, mudas num só sítio.</p>",
+        "<h2>6. Proteger a API com Sanctum</h2>",
+        "<p>Uma API pública sem autenticação é um convite a abusos. O Sanctum, já instalado pelo <code>install:api</code>, trata de tokens de acesso. Adiciona o trait ao modelo <code>User</code>:</p>",
+        "<pre><code>use Laravel\\Sanctum\\HasApiTokens;\n\nclass User extends Authenticatable\n{\n    use HasApiTokens, HasFactory, Notifiable;\n}</code></pre>",
+        "<p>E envolve as rotas no middleware <code>auth:sanctum</code>:</p>",
+        "<pre><code>Route::middleware('auth:sanctum')-&gt;group(function () {\n    Route::apiResource('tasks', TaskController::class);\n});</code></pre>",
+        "<p>Para emitir um token — por exemplo, num endpoint de login — basta <code>$token = $user-&gt;createToken('api-token')-&gt;plainTextToken;</code>. O cliente envia-o depois em cada pedido no cabeçalho <code>Authorization: Bearer &lt;token&gt;</code>.</p>",
+        "<h2>7. Testar a API</h2>",
+        "<p>Arranca o servidor com <code>php artisan serve</code> e testa com o curl:</p>",
+        "<pre><code>curl -X POST http://localhost:8000/api/tasks \\\n  -H \"Accept: application/json\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"title\": \"Rever o relatório\", \"description\": \"Enviar até sexta-feira\"}'</code></pre>",
+        "<p>Deves receber um <code>201</code> com a tarefa criada. Se a rota estiver protegida, junta <code>-H \"Authorization: Bearer &lt;token&gt;\"</code> ao comando.</p>",
+        "<h2>Boas práticas para levar a API a produção</h2>",
+        "<p>Com o CRUD a funcionar, há quatro hábitos que separam uma API de brincar de uma API de produção. <strong>Versiona as rotas</strong> desde o primeiro dia — <code>Route::prefix('v1')</code> — para poderes evoluir sem partir os clientes atuais. <strong>Limita o ritmo de pedidos</strong> com o middleware <code>throttle</code>, para um cliente não conseguir deitar a API abaixo. <strong>Devolve erros consistentes</strong>: o Laravel já trata a validação com 422 e os recursos inexistentes com 404, mas vale a pena padronizar o formato de erro em toda a API. E <strong>não exponhas campos internos</strong>: os API Resources existem exatamente para isso.</p>",
+        "<p>O Laravel não parou nas APIs clássicas: no início de dezembro, o framework chegou também ao Rust e ao Go, como contámos no artigo <a href=\"https://blog.djonatan.online/?article=laravel-rust-go\">Laravel Rust e Laravel Go</a> — mas para a maioria dos projetos, o Laravel em PHP continua a ser a forma mais rápida de ter uma API em produção. Se quiseres ver como este tipo de projeto se encaixa num serviço real, passa por <a href=\"https://djonatan.online\">djonatan.online</a> e pelo <a href=\"https://portfolio.djonatan.online\">portefólio</a>.</p>",
+        "<p>Fontes: o tutorial de referência para este guia é o <a href=\"https://mouhimen.dev/2026/10/24/laravel-api-tutorial-for-beginners/\">Laravel 13 REST API Tutorial for Beginners</a>, do MOUHIMEN.DEV, que cobre o mesmo fluxo completo — do <code>install:api</code> ao Sanctum — com uma API de tickets de suporte.</p>"
+      ]
+    },
     {
       "id": "silksong-sea-of-sorrow",
       "cat": "Gaming",
@@ -625,6 +683,10 @@
   ],
   "radar": [
     {
+      "title": "Como criar uma API REST em Laravel 13: guia passo a passo",
+      "url": "https://blog.djonatan.online/?article=api-rest-laravel-13"
+    },
+    {
       "url": "https://www.teamcherry.com.au/blog/its-cherry-time",
       "title": "Sea of Sorrow: a expansão gratuita de Silksong chega a 11 de dezembro",
       "text": "Hornet atravessa o oceano esquecido de Pharloom, com novas ilhas, bosses e música de Christopher Larkin — grátis para todos. Lê o artigo completo em destaque."
@@ -658,11 +720,6 @@
       "url": "https://securityonline.info/openssh-default-key-ecdsa-p384/",
       "title": "OpenSSH troca a chave padrão de Ed25519 para ECDSA P-384",
       "text": "O ssh-keygen sem argumentos passa a gerar ECDSA P-384, e as assinaturas híbridas pós-quânticas vêm primeiro. Lê o artigo completo em destaque."
-    },
-    {
-      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
-      "title": "Anthropic migrou a Messages API do Claude de Python para Rust",
-      "text": "Cerca de 70% menos CPU por requisição em produção, sem tirar o serviço do ar. Lê o artigo completo em destaque."
     }
   ]
 }
