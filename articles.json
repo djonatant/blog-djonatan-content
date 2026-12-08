@@ -3,6 +3,40 @@
  "updated": "8 de dezembro de 2026",
  "articles": [
   {
+   "id": "interoperable-context",
+   "cat": "Inteligência Artificial",
+   "title": "Interoperable Context: OpenAI, Microsoft, NVIDIA e Notion querem que o contexto do teu agente de IA viaje contigo",
+   "dek": "Quatro gigantes assinaram uma carta aberta a 7 de dezembro: o contexto que constróis num agente de IA — instruções, skills, plugins e documentos — deve funcionar noutro agente qualquer. Mas a memória fica para trás, não há prazos e a Anthropic e a Google ficaram de fora.",
+   "desc": "OpenAI, Microsoft, NVIDIA e Notion querem tornar portátil o contexto dos agentes de IA: skills, instruções e bases de conhecimento entre plataformas.",
+   "date": "8 de dezembro de 2026",
+   "read": "6 min",
+   "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/interoperable-context.svg",
+   "alt": "Ilustração minimalista: quatro caixas com os nomes OpenAI, Microsoft, NVIDIA e Notion ligadas por linhas a uma caixa central azul com a palavra Contexto",
+   "sourceName": "AI Magazine",
+   "sourceUrl": "https://aimagazine.com/artificial-intelligence-ai/articles/microsoft-nvidia-openai-interoperable-ai-agents",
+   "body": [
+    "<p>Mudar de agente de IA, hoje, é como mudar de casa e ter de deixar os móveis todos para trás. Passas semanas a ensinar um agente como a tua equipa trabalha — os documentos que contam, as instruções, as ferramentas ligadas, o formato certo de um email — e quando experimentas outro agente, recomeças do zero. A 7 de dezembro de 2026, quatro gigantes da tecnologia disseram que isto tem de acabar: OpenAI, Microsoft, NVIDIA e Notion publicaram uma carta aberta a lançar o Interoperable Context, uma iniciativa para tornar o contexto dos agentes de IA portátil entre plataformas.</p>",
+    "<h2>1. O que é o Interoperable Context</h2>",
+    "<p>A ideia é simples de enunciar e difícil de executar. «Contexto», na definição da carta, é tudo o que torna um agente útil para uma pessoa ou uma equipa concreta: os hábitos e as preferências, as fontes de confiança, as formas de trabalhar e a noção do que é um bom resultado — até ao formato de um bom email. Hoje, esse contexto vive preso dentro de cada plataforma. O Interoperable Context quer que ele viaje: que uma base de conhecimento, um conjunto de instruções ou uma skill criada num agente possa ser usada noutro, através de formatos e protocolos comuns.</p>",
+    "<p>A frase que resume a iniciativa é de Ivan Zhao, cofundador e CEO da Notion: «O contexto dos clientes pertence aos clientes e deve funcionar em todos os modelos e em todos os agentes.» Charles Lamanna, da Microsoft, disse o mesmo por outras palavras: os clientes devem ser donos e controlar os dados que alimentam os seus agentes e poder usá-los nas ferramentas de IA que escolherem.</p>",
+    "<h2>2. O que pode viajar — e o que fica para trás</h2>",
+    "<p>A carta é explícita sobre o que deve tornar-se portátil: bases de conhecimento partilhadas, acessíveis por vários agentes; plugins, skills e instruções mantidos num só lugar e reutilizados em agentes diferentes; e documentos e outros artefactos criados por um agente, que outro agente deve conseguir compreender e continuar. Na prática, é o trabalho acumulado — não o modelo — que passa a pertencer-te.</p>",
+    "<p>Mas há uma fronteira deliberada. O histórico de conversas, as memórias que o assistente constrói sobre ti, a personalização e outros estados internos podem, segundo a carta, ficar legitimamente dentro de uma plataforma. O mesmo vale para a informação proprietária dos modelos. Por outras palavras: o teu agente pode mudar de casa contigo, mas a memória da vossa conversa fica na casa antiga — pelo menos por agora.</p>",
+    "<h2>3. Não começam do zero: os quatro padrões</h2>",
+    "<p>A iniciativa não propõe inventar um formato novo do nada — e isso é a melhor notícia do anúncio. A carta apoia-se em quatro padrões que os programadores já conhecem: o MCP (Model Context Protocol), o protocolo aberto para ligar agentes a ferramentas e fontes de dados; o AGENTS.md, o ficheiro de texto com as instruções permanentes de um projeto; as Agent Skills, pastas que empacotam um procedimento com instruções, modelos e scripts; e os Agent Plugins, que juntam skills e ligações num pacote instalável.</p>",
+    "<p>Esta escolha é importante. Os padrões morrem quase sempre por excesso de ambição: um formato novo, imposto de cima, que ninguém adota. Ao ancorar-se em coisas que já estão em uso — o MCP começou como protocolo de uma empresa e tornou-se o padrão de facto — a coligação dá ao esforço uma hipótese real de vingar. É também por isso que <a href=\"https://blog.djonatan.online/?article=chatgpt-programar-guia\">o nosso guia sobre o Codex</a> insiste tanto no AGENTS.md: as instruções que vivem num ficheiro do teu repositório já são, hoje, o formato mais portátil que existe.</p>",
+    "<h2>4. As ausências que contam</h2>",
+    "<p>Há dois nomes que não estão na carta — e são os dois mais reveladores. A Anthropic, que criou o MCP, não faz parte do grupo fundador. A Google também não. Sem a Anthropic, o protocolo mais importante do ecossistema fica fora da mesa onde se escreve o padrão; sem a Google, fica de fora um dos maiores ecossistemas de produtividade do mundo. O grupo convida outras empresas a juntarem-se ao working group, e é aí que se decide o futuro disto: se a Anthropic e a Google aderirem, o Interoperable Context torna-se a mesa onde o padrão se escreve; se ficarem de fora, fica uma promessa de quatro empresas.</p>",
+    "<h2>5. Uma promessa, não um produto</h2>",
+    "<p>Convém ler a carta pelo que ela é. Não há nenhuma especificação técnica nova, nenhum prazo, nenhum órgão de governação e nenhum mecanismo para verificar se alguém cumpre o prometido. Não há uma funcionalidade para ligar amanhã de manhã: não vais exportar a configuração do Copilot para o ChatGPT na próxima semana. O que existe é uma carta, um working group, um site — interoperable-context.org — e um convite aberto a outras empresas.</p>",
+    "<p>Isto não é pouco. É assim que os padrões começam: quatro empresas deste tamanho a concordarem publicamente numa direção e a convidarem os concorrentes a entrar. Mas também não é mais do que isto, e quem te vender o Interoperable Context como uma funcionalidade pronta está a exagerar.</p>",
+    "<h2>6. O que podes fazer já hoje</h2>",
+    "<p>Não precisas de esperar pelo working group para te protegeres do lock-in. Quatro hábitos chegam: guarda as instruções do teu projeto num AGENTS.md dentro do repositório, em vez de as deixares presas nas definições de uma ferramenta; empacota procedimentos repetíveis como skills, em pastas com instruções e modelos; liga os teus agentes às tuas fontes de dados através de servidores MCP, em vez de integrações proprietárias; e mantém a tua base de conhecimento em formatos abertos — Markdown, ficheiros, uma base de dados tua — em vez de a deixares viver só na memória de um agente.</p>",
+    "<p>A regra de ouro é simples: se só existe dentro de um agente, não é teu — é emprestado. O Interoperable Context é a promessa de que um dia deixará de ser assim. Até lá, a portabilidade constrói-se à mão, um ficheiro de cada vez. E se trabalhas com agentes todos os dias, vale a pena ler também <a href=\"https://blog.djonatan.online/?article=aws-project-c2\">o artigo sobre o Project C2 da AWS</a>, que mostra o outro lado da mesma moeda: agentes mais capazes, mas com garantias a sério. Os meus serviços de programação e manutenção estão em <a href=\"https://djonatan.online\">djonatan.online</a>, e o meu portefólio em <a href=\"https://portfolio.djonatan.online\">portfolio.djonatan.online</a>.</p>",
+    "<p><em>Fontes: <a href=\"https://aimagazine.com/artificial-intelligence-ai/articles/microsoft-nvidia-openai-interoperable-ai-agents\">AI Magazine</a>, <a href=\"https://www.neowin.net/news/openai-microsoft-and-nvidia-want-to-make-it-easier-for-users-to-switch-between-ai-agents/\">Neowin</a>, <a href=\"https://www.pymnts.com/news/artificial-intelligence/2026/tech-giants-team-up-to-make-ai-data-portable/\">PYMNTS</a> e <a href=\"https://www.i-scoop.eu/interoperable-context/\">i-scoop</a> — todos sobre a carta aberta de 7 de dezembro de 2026.</em></p>"
+   ]
+  },
+  {
    "id": "melhorar-imagens-ecommerce",
    "cat": "Inteligência Artificial",
    "title": "Como melhorar imagens de ecommerce com IA: guia prático com o Muse da Meta",
@@ -786,6 +820,11 @@
  ],
  "radar": [
   {
+   "title": "Interoperable Context: o contexto do teu agente passa a viajar contigo",
+   "url": "https://blog.djonatan.online/?article=interoperable-context",
+   "text": "OpenAI, Microsoft, NVIDIA e Notion assinaram uma carta aberta: skills, instruções e bases de conhecimento devem funcionar em qualquer agente — mas a memória fica para trás. Lê o artigo completo em destaque."
+  },
+  {
    "title": "Como melhorar imagens de ecommerce com IA: guia com o Muse da Meta",
    "url": "https://blog.djonatan.online/?article=melhorar-imagens-ecommerce",
    "text": "Fundos, cenários lifestyle, upscale e consistência no catálogo com o Muse da Meta — e os limites da IA. Lê o artigo completo em destaque."
@@ -818,11 +857,6 @@
    "url": "https://astral.sh/blog/ty-1.0",
    "title": "Astral lança ty 1.0, verificador de tipos Python em Rust e já padrão na OpenAI",
    "text": "O ty 1.0 já é o verificador padrão na OpenAI: mediana de 24x mais rápido e 73% menos memória. Lê o artigo completo em destaque."
-  },
-  {
-   "url": "https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss",
-   "title": "AWS Project C2: provar o código em vez de adivinhar os bugs",
-   "text": "LLMs mais o provador de teoremas Lean já encontraram 800+ bugs em 22 projetos open source. Lê o artigo completo em destaque."
   }
  ]
 }
