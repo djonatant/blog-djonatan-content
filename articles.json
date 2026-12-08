@@ -3,6 +3,44 @@
  "updated": "8 de dezembro de 2026",
  "articles": [
   {
+   "id": "melhorar-imagens-ecommerce",
+   "cat": "Software",
+   "title": "Como melhorar imagens para ecommerce: guia prático para vender mais com fotos melhores",
+   "dek": "Numa loja online, a fotografia é o produto: é ela que convence — ou afasta — o cliente. Neste guia vais aprender a fotografar melhor, a comprimir sem perder qualidade, a usar WebP e AVIF e a deixar as imagens da tua loja rápidas e bem posicionadas no Google.",
+   "desc": "Fotos melhores vendem mais: WebP e AVIF, compressão sem perder qualidade, dimensões, alt text e lazy loading — guia prático para a tua loja online.",
+   "date": "8 de dezembro de 2026",
+   "read": "6 min",
+   "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/melhorar-imagens-ecommerce.jpg",
+   "alt": "Fotografia real de um estúdio de fotografia de produto: câmara DSLR num tripé, softboxes e mesa giratória com fundo branco",
+   "sourceName": "Google Search Central — Práticas recomendadas de SEO para imagens",
+   "sourceUrl": "https://developers.google.com/search/docs/appearance/google-images",
+   "body": [
+    "<p>Numa loja online, o cliente não pode pegar no produto, virá-lo na mão ou ver o acabamento ao perto. A fotografia faz esse trabalho todo: é o primeiro contacto com o produto e, muitas vezes, a razão pela qual alguém compra — ou fecha o separador. E há um segundo efeito menos óbvio: imagens pesadas e mal tratadas tornam a loja lenta, e uma loja lenta perde clientes e desce no Google. Melhorar as imagens de ecommerce não é um capricho de design — é uma das intervenções com mais retorno numa loja. Neste guia vais ver como o fazer, passo a passo: da fotografia ao ficheiro final.</p>",
+    "<h2>1. A qualidade começa antes do ficheiro: luz, fundo e consistência</h2>",
+    "<p>Nenhuma compressão salva uma má fotografia. Antes de pensares em formatos e ferramentas, acerta a captura: fotografa com luz suave e difusa — uma janela grande com luz natural ou um softbox, como os da foto de capa deste artigo — e evita o flash direto, que cria sombras duras e brilhos falsos. Usa sempre o mesmo fundo (o branco é o padrão do ecommerce porque não distrai e facilita recortes) e o mesmo ângulo e enquadramento em todos os produtos: a consistência faz a loja parecer profissional e ajuda o cliente a comparar produtos. Fotografa vários ângulos e pelo menos um detalhe em grande plano — costuras, textura, fecho — porque é o detalhe que substitui o toque. E limpa o produto antes de fotografar: o pó e as dedadas que passam despercebidos a olho nu aparecem todos na foto.</p>",
+    "<p><em>A foto de capa mostra um estúdio de fotografia de produto — câmara DSLR num tripé, softboxes e mesa giratória com fundo branco. Fotografia de Hubertl, <a href=\"https://commons.wikimedia.org/wiki/File:Studioarrangement_for_product_photography_and_video_2296.jpg\">Wikimedia Commons</a>, licença CC BY-SA 4.0.</em></p>",
+    "<h2>2. Escolhe o formato certo: WebP e AVIF primeiro</h2>",
+    "<p>O formato decide quanto pesa a imagem antes de qualquer compressão. O JPEG continua a ser uma escolha segura para fotografias, e o PNG só faz sentido quando precisas de transparência — para fotos de produto, é quase sempre a pior opção, porque os ficheiros ficam enormes. Os formatos modernos mudam o jogo: o WebP, criado pela Google, produz ficheiros 25 a 34% mais pequenos do que o JPEG com qualidade equivalente, segundo a própria Google; o AVIF, baseado no codec de vídeo AV1, comprime ainda melhor e já é suportado pelos navegadores modernos, incluindo o Safari a partir da versão 16. A regra prática é simples: exporta as fotos em WebP ou AVIF e serve JPEG como alternativa para navegadores antigos, com o elemento <code>&lt;picture&gt;</code>:</p>",
+    "<pre><code>&lt;picture&gt;\n  &lt;source srcset=\"sapato.avif\" type=\"image/avif\"&gt;\n  &lt;source srcset=\"sapato.webp\" type=\"image/webp\"&gt;\n  &lt;img src=\"sapato.jpg\" alt=\"Sapato de corrida azul marinho, vista lateral\"&gt;\n&lt;/picture&gt;</code></pre>",
+    "<p>O navegador escolhe o primeiro formato que consegue mostrar, e os outros servem de rede de segurança.</p>",
+    "<h2>3. Comprime sem perder qualidade</h2>",
+    "<p>Depois do formato, a compressão é onde se ganha mais peso sem se perder qualidade visível. Para uma ou duas imagens, usa o <a href=\"https://squoosh.app\">Squoosh</a>, a ferramenta gratuita da Google que corre no navegador e te deixa comparar o antes e o depois lado a lado; o <a href=\"https://tinypng.com\">TinyPNG</a> faz o mesmo trabalho com arrastar e largar. Para uma loja com centenas de produtos, não faças isto à mão: automatiza com o <a href=\"https://sharp.pixelplumbing.com\">Sharp</a>, uma biblioteca de Node.js que processa imagens em lote:</p>",
+    "<pre><code>const sharp = require(\"sharp\");\n\nawait sharp(\"sapato.jpg\")\n  .resize(1200)\n  .webp({ quality: 80 })\n  .toFile(\"sapato.webp\");</code></pre>",
+    "<p>Como referência prática, tenta manter cada foto de produto abaixo dos 200 a 300 KB e usa qualidade 75 a 85 no WebP ou no JPEG: abaixo disso começam a aparecer artefactos; acima disso, pagas peso sem ganhar nada visível. E comprime sempre a partir do original — recomprimir um JPEG já comprimido degrada a imagem depressa.</p>",
+    "<h2>4. Dimensões certas e imagens responsivas</h2>",
+    "<p>Enviar uma foto de 4000 píxeis para um espaço que mostra 800 é deitar peso fora. Gera cada imagem em vários tamanhos — miniatura para a listagem, média para a página de produto e grande só para o zoom — e deixa o navegador escolher o tamanho certo com <code>srcset</code>:</p>",
+    "<pre><code>&lt;img src=\"sapato-800.webp\"\n     srcset=\"sapato-400.webp 400w, sapato-800.webp 800w, sapato-1200.webp 1200w\"\n     sizes=\"(max-width: 600px) 400px, 800px\"\n     alt=\"Sapato de corrida azul marinho, vista lateral\"&gt;</code></pre>",
+    "<p>Assim, um telemóvel recebe a versão de 400 píxeis em vez de descarregar a imagem de secretária. E define sempre a largura e a altura da imagem no HTML ou no CSS: sem elas, a página salta quando a foto carrega — um problema que o Google mede nas Core Web Vitals e que irrita qualquer visitante.</p>",
+    "<h2>5. Texto alternativo e nomes de ficheiro: o SEO das imagens</h2>",
+    "<p>O Google não vê a fotografia — lê o texto à volta dela. Escreve um atributo <code>alt</code> que descreva o produto como o descreverias a alguém ao telefone: \"ténis de corrida azul marinho, vista lateral\" em vez de \"IMG_1234\" ou de deixar o campo vazio. O mesmo vale para o nome do ficheiro: <code>tenis-corrida-azul-marinho.webp</code> é infinitamente melhor do que <code>foto-final-2.jpg</code>. Um bom alt text faz três coisas ao mesmo tempo: torna a loja acessível a quem usa leitores de ecrã, ajuda a imagem a aparecer na pesquisa de imagens do Google — uma fonte de tráfego que muitas lojas ignoram, como explica a <a href=\"https://developers.google.com/search/docs/appearance/google-images\">documentação de SEO para imagens da Google</a> — e serve de texto de recurso quando a imagem não carrega. Não enchas o alt de palavras-chave: descreve o que está na foto, com naturalidade, e inclui o nome do produto.</p>",
+    "<h2>6. Carregamento preguiçoso e Core Web Vitals</h2>",
+    "<p>Uma página de categoria com 40 produtos não precisa de carregar 40 fotografias de uma vez. O atributo <code>loading=\"lazy\"</code> faz o navegador adiar as imagens que estão fora do ecrã até o visitante rolar até elas — é uma linha de HTML e corta o peso inicial da página de forma dramática. Há uma exceção: a imagem principal da página, que costuma ser o maior elemento visível (o LCP, <em>Largest Contentful Paint</em>), deve carregar logo, sem lazy loading. O Google recomenda um LCP abaixo de 2,5 segundos, e nas lojas online a imagem principal é quase sempre o elemento que decide esse número. Junta a isto as dimensões fixas do ponto anterior para evitar saltos de layout e já tens as Core Web Vitals do lado certo — o que também ajuda a posição no Google.</p>",
+    "<h2>7. Checklist rápido antes de publicar</h2>",
+    "<ul><li>Luz suave e difusa, fundo branco consistente em todos os produtos</li><li>Vários ângulos e pelo menos um detalhe em grande plano</li><li>Formato WebP ou AVIF, com JPEG de recurso</li><li>Cada foto abaixo dos 200–300 KB, qualidade 75–85</li><li>Vários tamanhos gerados e <code>srcset</code> no HTML</li><li>Alt text descritivo e nome de ficheiro com o nome do produto</li><li><code>loading=\"lazy\"</code> em tudo exceto na imagem principal</li><li>Largura e altura definidas para não haver saltos de layout</li></ul>",
+    "<p>Melhorar as imagens de uma loja online não exige equipamento caro: luz suave, fundo consistente, o formato certo e uma compressão cuidada resolvem a maior parte. O retorno aparece em dois lados — clientes que confiam mais no que veem e uma loja mais rápida, que o Google recompensa. Se estás a construir a loja do zero, vê também o guia <a href=\"https://blog.djonatan.online/?article=api-rest-laravel-13\">Como criar uma API REST em Laravel 13</a>, que mostra como montar o backend por trás de uma loja, e se precisares de ajuda profissional para a tua loja, podes falar comigo em <a href=\"https://djonatan.online\">djonatan.online</a> — e ver outros projetos no meu <a href=\"https://portfolio.djonatan.online\">portfólio</a>.</p>"
+   ]
+  },
+  {
    "id": "chatgpt-programar-guia",
    "cat": "Inteligência Artificial",
    "title": "Como usar o ChatGPT para programar: guia prático com Codex, prompts e boas práticas",
@@ -751,6 +789,11 @@
  ],
  "radar": [
   {
+   "title": "Como melhorar imagens para ecommerce: guia prático para vender mais",
+   "url": "https://blog.djonatan.online/?article=melhorar-imagens-ecommerce",
+   "text": "Luz, fundo e consistência na fotografia; WebP e AVIF; compressão com Squoosh, TinyPNG e Sharp; srcset, alt text e lazy loading. Lê o artigo completo em destaque."
+  },
+  {
    "title": "Como usar o ChatGPT para programar: guia prático com Codex",
    "url": "https://blog.djonatan.online/?article=chatgpt-programar-guia",
    "text": "Do chat ao agente: instala o Codex CLI, configura o AGENTS.md e escreve prompts com critérios de aceitação. Lê o artigo completo em destaque."
@@ -783,11 +826,6 @@
    "url": "https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss",
    "title": "AWS Project C2: provar o código em vez de adivinhar os bugs",
    "text": "LLMs mais o provador de teoremas Lean já encontraram 800+ bugs em 22 projetos open source. Lê o artigo completo em destaque."
-  },
-  {
-   "url": "https://www.morningstar.com/news/globe-newswire/9887519/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
-   "title": "NVIDIA Nemotron 4: modelos abertos com até 5x mais throughput para agentes de código",
-   "text": "O Nemotron 4 Super chega no início de 2027; o Nemotron 3.5 Decision, de 8 mil milhões de parâmetros, aterra já em dezembro. Lê o artigo completo em destaque."
   }
  ]
 }
