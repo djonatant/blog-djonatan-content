@@ -3,7 +3,7 @@
   "updated": "9 de dezembro de 2026",
   "articles": [
     {
-      "alt": "Ilustração minimalista: um display inteligente com balões de conversa do ChatGPT e do Claude, com acento azul",
+      "alt": "Foto real do Apple HomeView numa Apple Store: o letreiro 'Welcome, HomeView' e o dispositivo em primeiro plano numa mesa de exposição",
       "body": [
         "<p>A Siri vai ganhar companhia no display da Apple — mas não vai perder o lugar. O código da versão Release Candidate do iOS 27.3, liberada em 7 de dezembro de 2026, ativa uma opção até então escondida que permite usar aplicativos de conversa por voz no HomeView: ChatGPT, Claude, Gemini, Grok, Perplexity e Copilot. A descoberta é do pesquisador de código pdfu e foi confirmada pelo MacRumors. Há um porém: o recurso só começa a valer quando duas atualizações chegarem juntas — o iOS 27.3 no iPhone e o software 27.3 do HomeView, que a Apple ainda nem começou a testar com desenvolvedores.</p>",
         "<h2>1. O que foi descoberto no iOS 27.3 RC</h2>",
@@ -25,14 +25,15 @@
         "<h2>6. Checklist: o que fazer quando a atualização chegar</h2>",
         "<ol><li>Atualize o iPhone para o iOS 27.3 em Ajustes &gt; Geral &gt; Atualização de Software.</li><li>Atualize o HomeView para o software 27.3 — as duas versões precisam estar juntas.</li><li>Abra o aplicativo de conversa no display e toque no ícone para falar — não espere palavra de ativação.</li><li>Continue usando a Siri para automação da casa, timers e lembretes: os chatbots não substituem a assistente.</li><li>Se um app de IA que você usa no CarPlay não aparecer no HomeView, confira se ele está atualizado no iPhone.</li></ol>",
         "<p>O HomeView nasceu como um display da Siri — e, com o iOS 27.3, pode virar o primeiro display da Apple onde você escolhe com qual IA quer falar. A Apple mantém as chaves da casa, mas finalmente deixa os vizinhos entrarem. Os meus serviços de programação e manutenção estão em <a href=\"https://djonatan.online\">djonatan.online</a>, e o meu portfólio em <a href=\"https://portfolio.djonatan.online\">portfolio.djonatan.online</a>.</p>",
-        "<p><em>Fontes: <a href=\"https://www.cultofmac.com/news/chatgpt-claude-could-soon-join-siri-homeview\">Cult of Mac</a>, <a href=\"https://www.idropnews.com/ios-27/chatgpt-claude-gemini-coming-apple-homeview-ios-27-3/272172/\">iDrop News</a>, <a href=\"https://www.redmondpie.com/claude-chatgpt-other-ai-chatbot-apps-reportedly-coming-to-apple-homeview/\">Redmond Pie</a> e <a href=\"https://iphonewired.com/firmware-update/1200563/\">iPhone Wired</a> — todos sobre a descoberta do pesquisador pdfu no iOS 27.3 RC de 7 de dezembro de 2026, com confirmação do MacRumors.</em></p>"
+        "<p><em>Fontes: <a href=\"https://www.cultofmac.com/news/chatgpt-claude-could-soon-join-siri-homeview\">Cult of Mac</a>, <a href=\"https://www.idropnews.com/ios-27/chatgpt-claude-gemini-coming-apple-homeview-ios-27-3/272172/\">iDrop News</a>, <a href=\"https://www.redmondpie.com/claude-chatgpt-other-ai-chatbot-apps-reportedly-coming-to-apple-homeview/\">Redmond Pie</a> e <a href=\"https://iphonewired.com/firmware-update/1200563/\">iPhone Wired</a> — todos sobre a descoberta do pesquisador pdfu no iOS 27.3 RC de 7 de dezembro de 2026, com confirmação do MacRumors.</em></p>",
+        "<p><em>Foto de capa: o HomeView real numa Apple Store, por Yelderberry, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>, via Wikimedia Commons.</em></p>"
       ],
       "cat": "Gadgets",
       "date": "9 de dezembro de 2026",
       "dek": "O código do iOS 27.3 RC, liberado em 7 de dezembro, ativa a categoria de apps de conversa no HomeView: ChatGPT, Claude, Gemini, Grok, Perplexity e Copilot passam a rodar no display da Apple. Mas são duas atualizações obrigatórias, não há palavra de ativação — e a Siri continua no comando.",
       "desc": "O iOS 27.3 RC ativa as apps de conversa no HomeView da Apple: ChatGPT, Claude, Gemini e outras chegam ao display — sem substituir a Siri.",
       "id": "chatgpt-claude-homeview-ios-27-3",
-      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/chatgpt-claude-homeview-ios-27-3.svg",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/chatgpt-claude-homeview-ios-27-3.jpg",
       "read": "7 min",
       "sourceName": "Cult of Mac",
       "sourceUrl": "https://www.cultofmac.com/news/chatgpt-claude-could-soon-join-siri-homeview",
@@ -46,8 +47,8 @@
       "desc": "OpenAI, Microsoft, NVIDIA e Notion querem tornar portátil o contexto dos agentes de IA: skills, instruções e bases de conhecimento entre plataformas.",
       "date": "8 de dezembro de 2026",
       "read": "6 min",
-      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/interoperable-context.svg",
-      "alt": "Ilustração minimalista: quatro caixas com os nomes OpenAI, Microsoft, NVIDIA e Notion ligadas por linhas a uma caixa central azul com a palavra Contexto",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/interoperable-context.jpg",
+      "alt": "Ilustração detalhada: uma esfera luminosa de contexto no centro, ligada por fluxos de dados a quatro plataformas, com documentos, engrenagens e peças de puzzle",
       "sourceName": "AI Magazine",
       "sourceUrl": "https://aimagazine.com/artificial-intelligence-ai/articles/microsoft-nvidia-openai-interoperable-ai-agents",
       "body": [
@@ -115,8 +116,8 @@
       "desc": "Aprende a programar com o ChatGPT e o Codex: instalação do CLI, AGENTS.md, prompts eficazes e boas práticas de revisão e segurança.",
       "date": "8 de dezembro de 2026",
       "read": "7 min",
-      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/chatgpt-programar-guia.svg",
-      "alt": "Ilustração minimalista: uma janela de chat com um prompt e uma janela de terminal com código, ligadas por uma estrela azul",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/chatgpt-programar-guia.jpg",
+      "alt": "Foto real de código JavaScript e React num ecrã de portátil",
       "sourceName": "DataCamp — “Tutorial do OpenAI Codex”",
       "sourceUrl": "https://www.datacamp.com/pt/tutorial/openai-codex",
       "body": [
@@ -152,8 +153,8 @@
       "desc": "A DoorDash confirmou um ciberataque com IA: 273,9 milhões de e-mails, nomes, telefones e moradas expostos. O que foi roubado e o que deves fazer.",
       "date": "8 de dezembro de 2026",
       "read": "6 min",
-      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/doordash-breach.svg",
-      "alt": "Ilustração minimalista: um saco de entrega com um cadeado aberto e um sinal de alerta azul",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/doordash-breach.jpg",
+      "alt": "Foto real de um estafeta DoorDash de bicicleta com a mochila vermelha, numa rua de Vancouver",
       "sourceName": "TechCrunch",
       "sourceUrl": "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/",
       "body": [
@@ -172,7 +173,8 @@
         "<h2>O que deves fazer se usas — ou já usaste — a DoorDash</h2>",
         "<p>Mesmo que não uses a app há anos, os teus dados podem estar no conjunto roubado. Três passos simples:</p>",
         "<ul><li><strong>Verifica o teu e-mail</strong> em <a href=\"https://haveibeenpwned.com/\" target=\"_blank\" rel=\"noopener\">haveibeenpwned.com</a> para saberes se foste afetado por esta ou por outras fugas.</li><li><strong>Desconfia de mensagens</strong> que cheguem por e-mail ou SMS a falar da DoorDash, de entregas ou de reembolsos — com a tua morada e o teu telefone na mão, os esquemas de phishing ficam muito mais credíveis.</li><li><strong>Não reutilizes palavras-passe</strong> entre serviços: nesta fuga não foram roubadas, mas é o hábito que mais protege quando a próxima fuga as incluir.</li></ul>",
-        "<p>A fuga da DoorDash é um aviso do que aí vem: os ataques com IA não são uma curiosidade futura, são a forma como as grandes fugas de dados já acontecem — e em escala maior do que os números oficiais das empresas deixam ver. Para perceberes outra frente desta mesma corrida, lê também o artigo sobre o <a href=\"https://blog.djonatan.online/?article=criptografia-pos-quantica\">alerta que pôs governos e gigantes a rever a encriptação da internet</a> e o que muda quando correres <a href=\"https://blog.djonatan.online/?article=openssh-p384-default\">ssh-keygen</a> da próxima vez.</p>"
+        "<p>A fuga da DoorDash é um aviso do que aí vem: os ataques com IA não são uma curiosidade futura, são a forma como as grandes fugas de dados já acontecem — e em escala maior do que os números oficiais das empresas deixam ver. Para perceberes outra frente desta mesma corrida, lê também o artigo sobre o <a href=\"https://blog.djonatan.online/?article=criptografia-pos-quantica\">alerta que pôs governos e gigantes a rever a encriptação da internet</a> e o que muda quando correres <a href=\"https://blog.djonatan.online/?article=openssh-p384-default\">ssh-keygen</a> da próxima vez.</p>",
+        "<p><em>Foto de capa: estafeta DoorDash em Vancouver, por GoToVan, <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>, via Wikimedia Commons.</em></p>"
       ]
     },
     {
@@ -183,8 +185,8 @@
       "desc": "Aprende a criar uma API REST em Laravel 13 do zero: rotas, validação, API Resources e autenticação com Sanctum, com código completo.",
       "date": "8 de dezembro de 2026",
       "read": "7 min",
-      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/api-rest-laravel-13.svg",
-      "alt": "Ilustração minimalista: um cliente à esquerda e um servidor de API à direita, ligados por quatro métodos HTTP — GET, POST, PUT e DELETE",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/api-rest-laravel-13.jpg",
+      "alt": "Foto real de código com syntax highlighting colorido num ecrã escuro",
       "sourceName": "MOUHIMEN.DEV — “Laravel 13 REST API Tutorial for Beginners”",
       "sourceUrl": "https://mouhimen.dev/2026/10/24/laravel-api-tutorial-for-beginners/",
       "body": [
@@ -241,8 +243,8 @@
       "desc": "Sea of Sorrow, a primeira expansão gratuita de Hollow Knight: Silksong, chega a 11 de dezembro: o oceano esquecido de Pharloom, novas ilhas, bosses e música",
       "date": "7 de dezembro de 2026",
       "read": "5 min",
-      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/silksong-sea-of-sorrow.svg",
-      "alt": "Ilustração minimalista: a agulha de Hornet sobre ondas do mar, com uma nota musical azul, a representar Sea of Sorrow",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/silksong-sea-of-sorrow.jpg",
+      "alt": "Ilustração detalhada: um cavaleiro com uma agulha sobre um mar sombrio ao entardecer, com notas musicais luminosas, medusas e ruínas submersas",
       "sourceName": "Team Cherry — “It's Cherry Time!”, blog oficial, 27 de novembro de 2026",
       "sourceUrl": "https://www.teamcherry.com.au/blog/its-cherry-time",
       "body": [
@@ -273,8 +275,8 @@
       "desc": "Path of Exile 2 1.0 chega a 11 de dezembro de 2026, grátis: campanha completa com Atos 5 e 6, as classes Shadow e Duelist e a liga Conquerors of Wraeclast.",
       "date": "7 de dezembro de 2026",
       "read": "6 min",
-      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/path-of-exile-2-1-0.svg",
-      "alt": "Ilustração minimalista: uma espada e uma adaga cruzadas com uma gema azul ao centro, a representar Path of Exile 2 1.0",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/path-of-exile-2-1-0.jpg",
+      "alt": "Ilustração detalhada: um guerreiro de armadura com uma espada de gema azul brilhante nas ruínas de uma catedral gótica sob a lua cheia",
       "sourceName": "Grinding Gear Games — “Path of Exile 2: 1.0 Full Release FAQ”, Steam, novembro de 2026",
       "sourceUrl": "https://store.steampowered.com/news/app/2694490/view/698783137904199598",
       "body": [
@@ -306,8 +308,8 @@
       "desc": "AWS Shared Kiro Crew no re:Invent 2026: uma equipa, um agente de código partilhado, com memória, skills e horários comuns. O que delegar e as ressalvas.",
       "date": "7 de dezembro de 2026",
       "read": "6 min",
-      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/shared-kiro-crew.svg",
-      "alt": "Ilustração minimalista: três developers ligados por linhas a um círculo central azul que representa a memória partilhada da equipa",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/shared-kiro-crew.jpg",
+      "alt": "Ilustração detalhada: três programadores com portáteis ligados por fios de luz a um orbe luminoso de memória partilhada",
       "sourceName": "AWS Builder Center — “Kiro Shared Crews: AI Agents for Development Teams”, 4 de dezembro de 2026",
       "sourceUrl": "https://builder.aws.com/content/3MzhUU39lFdDeaFUSJwcZ7ZUzXg/kiro-shared-crews-ai-agents-for-development-teams",
       "body": [
@@ -340,7 +342,7 @@
       ]
     },
     {
-      "alt": "Ilustração minimalista: janela de código Python com um visto de verificação azul",
+      "alt": "Ilustração detalhada: um editor de código com um escudo e visto de verificação luminoso e um pequeno robô caranguejo laranja",
       "body": [
         "<p>Em 1 de dezembro de 2026, a Astral anunciou o ty 1.0, a primeira versão estável do seu verificador de tipos para Python — e fê-lo com a validação mais forte que uma ferramenta de programador pode ter: o ty já é o verificador de tipos padrão na OpenAI, a cobrir “muitos milhões de linhas de código Python crítico”, com uma mediana de 24x mais velocidade e 73% menos memória de pico depois da migração. A Astral, a equipa por trás do gestor de pacotes uv e do linter Ruff, diz que o ty está pronto para recomendar a todos os utilizadores em produção.</p>",
         "<p>É o segundo capítulo de uma história que este blog tem acompanhado de perto: depois de o Rust conquistar as ferramentas de JavaScript e TypeScript, é a vez de o ecossistema Python trocar as suas ferramentas lentas por reescritas em Rust — e, desta vez, a pressa não é só marketing: há números, há uma migração real numa das maiores bases de código Python do mundo e há um salto de conformidade que importa mais do que a velocidade.</p>",
@@ -374,7 +376,7 @@
       "dek": "A Astral, a equipa por trás do uv e do Ruff, lançou o ty 1.0, um verificador de tipos e language server para Python escrito em Rust. Já é o verificador padrão na OpenAI, onde a migração deu uma mediana de 24x mais velocidade e 73% menos memória — e a Astral diz que está pronto para produção.",
       "desc": "A Astral lançou o ty 1.0, verificador de tipos Python em Rust e já padrão na OpenAI: 24x mais rápido e 73% menos memória.",
       "id": "astral-ty-1-0",
-      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/astral-ty-1-0.svg",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/astral-ty-1-0.jpg",
       "read": "6 min",
       "sourceName": "Astral — “ty 1.0”, 1 de dezembro de 2026",
       "sourceUrl": "https://astral.sh/blog/ty-1.0",
@@ -388,8 +390,8 @@
       "desc": "A AWS anunciou o Project C2 no re:Invent 2026: LLMs com o provador Lean para caçar bugs de concorrência. Já encontrou 800+ defeitos em 22 projetos open source.",
       "date": "7 de dezembro de 2026",
       "read": "6 min",
-      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/aws-project-c2.svg",
-      "alt": "Ilustração minimalista: janela de código com caminhos que convergem para um visto de verificação azul",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/aws-project-c2.jpg",
+      "alt": "Foto aérea real dos edifícios de data centers da AWS na zona us-west-2, Oregon",
       "sourceName": "AWS / About Amazon — “Project C2: new AWS technique spots the rare bugs the most advanced models miss”, 30 de novembro de 2026",
       "sourceUrl": "https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss",
       "body": [
@@ -423,7 +425,8 @@
         "<p><strong>Terceiro: prova mais teste é melhor do que prova ou teste.</strong> O detalhe mais elegante do Project C2 é a disciplina de evidência dupla: uma afirmação só vira bug quando há uma prova e um teste concreto que a sustentam. É um padrão que qualquer equipa pode adotar já hoje: não aceites um relatório de bug — humano ou de IA — sem uma reprodução.</p>",
         "<p>Se a tua equipa está a construir sistemas distribuídos, APIs ou serviços onde a fiabilidade não é negociável — em PHP, Node.js, TypeScript ou Go — é exatamente o tipo de trabalho que faço em <a href=\"https://djonatan.online\">djonatan.online</a>. Vê também os meus projetos em <a href=\"https://portfolio.djonatan.online\">portfolio.djonatan.online</a>.</p>",
         "<h2>Fontes</h2>",
-        "<ul><li>AWS / About Amazon — Marc Brooker e Soonho Kong, “Project C2: new AWS technique spots the rare bugs the most advanced models miss”, 30 de novembro de 2026: <a href=\"https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss\" target=\"_blank\" rel=\"noopener\">https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss</a></li><li>AWS Builder Center — “Bigger Models Won't Catch the One-in-a-Million Bug: How Project C2 Pairs LLMs With Mathematical Proof”, 1 de dezembro de 2026: <a href=\"https://builder.aws.com/content/3MrImwmD67DxmdPJOZ73a7PBl2B/aws-reinvent-bigger-models-wont-catch-the-one-in-a-million-bug-how-project-c-pairs-llms-with-mathematical-proof\" target=\"_blank\" rel=\"noopener\">https://builder.aws.com/content/3MrImwmD67DxmdPJOZ73a7PBl2B/aws-reinvent-bigger-models-wont-catch-the-one-in-a-million-bug-how-project-c-pairs-llms-with-mathematical-proof</a></li><li>SiliconANGLE — “At re:Invent, AWS accelerates agentic coding with mathematical bug-hunting tools and self-learning agents”, 30 de novembro de 2026: <a href=\"https://siliconangle.com/2026/11/30/at-reinvent-aws-accelerates-agentic-coding-with-mathematical-bug-hunting-tools-and-self-learning-agents/\" target=\"_blank\" rel=\"noopener\">https://siliconangle.com/2026/11/30/at-reinvent-aws-accelerates-agentic-coding-with-mathematical-bug-hunting-tools-and-self-learning-agents/</a></li><li>eWeek — “AWS Turns to Math to Hunt Software Bugs, Says It Found More Than 800”, dezembro de 2026: <a href=\"https://www.eweek.com/news/aws-project-c2-bug-finder/\" target=\"_blank\" rel=\"noopener\">https://www.eweek.com/news/aws-project-c2-bug-finder/</a></li></ul>"
+        "<ul><li>AWS / About Amazon — Marc Brooker e Soonho Kong, “Project C2: new AWS technique spots the rare bugs the most advanced models miss”, 30 de novembro de 2026: <a href=\"https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss\" target=\"_blank\" rel=\"noopener\">https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss</a></li><li>AWS Builder Center — “Bigger Models Won't Catch the One-in-a-Million Bug: How Project C2 Pairs LLMs With Mathematical Proof”, 1 de dezembro de 2026: <a href=\"https://builder.aws.com/content/3MrImwmD67DxmdPJOZ73a7PBl2B/aws-reinvent-bigger-models-wont-catch-the-one-in-a-million-bug-how-project-c-pairs-llms-with-mathematical-proof\" target=\"_blank\" rel=\"noopener\">https://builder.aws.com/content/3MrImwmD67DxmdPJOZ73a7PBl2B/aws-reinvent-bigger-models-wont-catch-the-one-in-a-million-bug-how-project-c-pairs-llms-with-mathematical-proof</a></li><li>SiliconANGLE — “At re:Invent, AWS accelerates agentic coding with mathematical bug-hunting tools and self-learning agents”, 30 de novembro de 2026: <a href=\"https://siliconangle.com/2026/11/30/at-reinvent-aws-accelerates-agentic-coding-with-mathematical-bug-hunting-tools-and-self-learning-agents/\" target=\"_blank\" rel=\"noopener\">https://siliconangle.com/2026/11/30/at-reinvent-aws-accelerates-agentic-coding-with-mathematical-bug-hunting-tools-and-self-learning-agents/</a></li><li>eWeek — “AWS Turns to Math to Hunt Software Bugs, Says It Found More Than 800”, dezembro de 2026: <a href=\"https://www.eweek.com/news/aws-project-c2-bug-finder/\" target=\"_blank\" rel=\"noopener\">https://www.eweek.com/news/aws-project-c2-bug-finder/</a></li></ul>",
+        "<p><em>Foto de capa: data centers da AWS (us-west-2, Oregon), por Tedder, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>, via Wikimedia Commons.</em></p>"
       ]
     },
     {
