@@ -3,6 +3,48 @@
   "updated": "9 de dezembro de 2026",
   "articles": [
     {
+      "id": "amd-robotec-physical-ai",
+      "cat": "Inteligência Artificial",
+      "title": "AMD compra a Robotec.ai: o que é a \"physical AI\" e o que muda para quem programa robôs",
+      "dek": "A AMD comprou a especialista em simulação de robôs Robotec.ai e entrou a sério na \"physical AI\". O que é, o que muda para os programadores e como começar a simular robôs hoje.",
+      "desc": "A AMD comprou a Robotec.ai para acelerar a \"physical AI\": simulação, gémeos digitais e testes de robôs em hardware AMD antes de chegarem ao mundo real.",
+      "date": "9 de dezembro de 2026",
+      "read": "8 min",
+      "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/amd-robotec-physical-ai.jpg",
+      "alt": "Braço robótico colaborativo com uma garra de sucção, fotografado em estúdio — foto real de Vadim Mazko, Pexels",
+      "sourceName": "AMD Newsroom",
+      "sourceUrl": "https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/",
+      "body": [
+        "<p>A AMD anunciou a 7 de dezembro de 2026 a aquisição da Robotec.ai, uma empresa de Varsóvia especializada em simulação de robôs e veículos autónomos. Os termos do negócio não foram revelados, mas a intenção é clara: a AMD quer ser uma peça central na chamada \"physical AI\" — a inteligência artificial que sai do ecrã e passa a mover máquinas no mundo real. Para quem programa, a notícia interessa por um motivo prático: testar um robô vai passar a ser cada vez mais como testar uma aplicação — primeiro em simulação, só depois no hardware.</p>",
+        "<h2>1. O que foi anunciado</h2>",
+        "<p>A Robotec.ai constrói software de simulação de robótica de ponta a ponta. A sua tecnologia liga ferramentas de simulação open source e comerciais numa só plataforma integrada, que cobre três peças: <strong>gémeos digitais</strong> (réplicas virtuais de máquinas e instalações), <strong>simulação com física</strong> (o mundo virtual respeita gravidade, atrito e colisões) e <strong>testes hardware-in-the-loop</strong>, em que um controlador ou chip real é ligado ao simulador e recebe dados de sensores simulados para se ver como o robô reage — antes de ele sair do laboratório.</p>",
+        "<p>A AMD diz que vai usar este software para ajudar os programadores de robótica a comparar como o seu código corre em processadores AMD diferentes, para escolherem a plataforma de computação mais adequada antes de se comprometerem com um desenho. \"Algum processamento tem de acontecer junto ao sensor ou ao motor, enquanto outras decisões exigem que o robô combine dados de várias partes do sistema. A forma como se divide esse trabalho afeta a rapidez de resposta do robô e o consumo de energia\", disse Salil Raje, vice-presidente sénior e diretor-geral do grupo de Computação Adaptativa e Embutida da AMD. \"Ao trazer a Robotec.ai para a AMD, podemos ajudar os clientes a explorar esses compromissos em simulação e a avaliar como o seu software correria em hardware AMD diferente antes de se comprometerem com um desenho.\"</p>",
+        "<p>\"Os robôs e os sistemas autónomos só vão escalar se os programadores conseguirem construí-los e testá-los em simulação com o mesmo rigor com que serão postos à prova depois de implementados no mundo real\", disse Michał Niezgoda, CEO e cofundador da Robotec.ai. A empresa, fundada em 2019 e com cerca de 50 a 60 pessoas, tem como produto principal a plataforma RoSi e trabalha em logística, mineração, agricultura e veículos autónomos.</p>",
+        "<h2>2. O que é a \"physical AI\"?</h2>",
+        "<p>A \"physical AI\" — ou IA física — é a inteligência artificial que controla máquinas no mundo físico: braços robóticos, robôs móveis de armazém, drones, veículos autónomos. Um chatbot que se engana produz uma má resposta; um robô que se engana pode partir equipamento ou magoar alguém. Por isso, a IA física tem um problema que a IA de texto não tem: não dá para testar em produção nem para fazer \"deploy e ver no que dá\".</p>",
+        "<p>É aqui que entra a simulação. Em vez de pôr um robô real a aprender num armazém real, cria-se um gémeo digital desse armazém — com prateleiras, obstáculos, outros robôs e até derrames no chão — e o software do robô é testado milhares de vezes nesse mundo virtual. Os erros acontecem em pixéis, não em aço. Só quando o sistema se comporta bem na simulação é que passa para o hardware, primeiro com testes hardware-in-the-loop e só depois no terreno. É o equivalente, para a robótica, aos testes automatizados que já usamos no software — e é também por isso que a verificação de código está a ganhar uma importância nova, como contámos no artigo sobre o <a href=\"https://blog.djonatan.online/?article=aws-project-c2\">Project C2 da AWS, que usa IA para provar que o código está certo</a>.</p>",
+        "<h2>3. O que a Robotec.ai traz à AMD</h2>",
+        "<p>A compra não surgiu do nada: as duas empresas já trabalhavam juntas desde outubro de 2025. Num dos projetos, a Robotec.ai construiu um armazém virtual onde um robô móvel manipulador inspecionava derrames e saídas bloqueadas, com um modelo de visão-linguagem da Liquid AI a correr localmente num mini-PC com processador AMD Ryzen AI. É exatamente o cenário que a AMD quer vender: o modelo de IA a correr no hardware dela, testado primeiro em simulação.</p>",
+        "<p>Para a AMD, o valor está na ponte entre o software e o chip. Um programador de robótica precisa de responder a perguntas como: este modelo de visão corre melhor num Ryzen AI, num processador embutido ou numa placa com FPGA? Quanto tempo de resposta perco se mover o processamento para junto do sensor? Com a pilha da Robotec.ai, essas perguntas passam a ter resposta antes de se comprar uma única placa — e é essa promessa que a AMD quer transformar em vantagem competitiva.</p>",
+        "<h2>4. Porque é que a AMD está a comprar o seu caminho para a robótica</h2>",
+        "<p>A Robotec.ai é a segunda peça de um puzzle que a AMD está a montar depressa. Há menos de um mês, a empresa concluiu a aquisição da World Labs por 8,2 mil milhões de dólares — a empresa de modelos de mundo, outro ingrediente da IA física. Em julho, lançou a plataforma de desenvolvimento Kria AI Robotics, construída à volta do processador Ryzen AI Embedded X100, com disponibilidade geral esperada para o quarto trimestre de 2026. E os números ajudam: no terceiro trimestre, a receita de centros de dados quase duplicou em relação ao ano anterior, para 8,5 mil milhões de dólares, e a divisão de sistemas embutidos cresceu 29%, para 1,1 mil milhões.</p>",
+        "<p>Do outro lado está a NVIDIA, que constrói há anos a sua pilha de IA física — e há quem leia esta compra como um desafio direto a esse território, como nota a análise da HotHardware. A AMD responde com a mesma estratégia que usou nos centros de dados: plataforma aberta e escolha do cliente. No comunicado, a empresa sublinha que se mantém comprometida com um ecossistema aberto de robótica e simulação, trabalhando com parceiros para que os clientes escolham as ferramentas mais adequadas. É o mesmo tipo de aposta em modelos abertos que a NVIDIA fez com a família <a href=\"https://blog.djonatan.online/?article=nvidia-nemotron-4\">Nemotron 4, que analisámos aqui</a> — a diferença é que a AMD está a comprar a camada de simulação que faltava.</p>",
+        "<h2>5. O que muda para quem programa</h2>",
+        "<p>Na prática, a mudança é de fluxo de trabalho. O desenvolvimento de robôs aproxima-se do desenvolvimento de software normal: escreves o código, testas num ambiente virtual que se comporta como o real, encontras os casos extremos — um sensor que falha, uma palete fora do sítio, uma porta bloqueada — e só depois vais ao hardware. Quem já trabalha com agentes de IA vai reconhecer o padrão: tal como o <a href=\"https://blog.djonatan.online/?article=interoperable-context\">Interoperable Context quer que o contexto de um agente viaje entre plataformas</a>, a simulação quer que o comportamento de um robô seja testado em qualquer lado antes de ser implementado.</p>",
+        "<p>Para programadores em Portugal, há outro ângulo: a robótica e a automação são das áreas onde a procura por programadores cresce fora dos centros de dados — logística, indústria, agricultura de precisão. Saber simulação deixa de ser um extra e passa a ser uma competência central, tal como saber testar APIs ou escrever testes unitários.</p>",
+        "<h2>6. Como começar hoje: o teu primeiro robô simulado</h2>",
+        "<p>Não precisas de hardware da AMD nem de um robô para começar. A cadeia de ferramentas aberta mais usada é o <strong>ROS 2</strong> (Robot Operating System) com o simulador <strong>Gazebo</strong> — ambos open source e com documentação oficial em docs.ros.org. O fluxo é este:</p>",
+        "<ol><li>Instala o ROS 2 (a distribuição Jazzy) e o Gazebo no Ubuntu, seguindo a documentação oficial.</li><li>Cria um workspace e um pacote Python com <code>ros2 pkg create</code>.</li><li>Escreve um nó mínimo que publica velocidade no tópico <code>/cmd_vel</code> — o \"olá, mundo\" da robótica.</li><li>Corre o Gazebo com um robô de exemplo, como o TurtleBot3, e vê o teu código a mexer um robô virtual.</li></ol>",
+        "<p>O nó mínimo é este:</p>",
+        "<pre><code>import rclpy\nfrom rclpy.node import Node\nfrom geometry_msgs.msg import Twist\n\n\nclass RobotDriver(Node):\n    def __init__(self):\n        super().__init__('robot_driver')\n        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)\n        self.timer = self.create_timer(0.5, self.mover)\n\n    def mover(self):\n        msg = Twist()\n        msg.linear.x = 0.2\n        self.pub.publish(msg)\n\n\ndef main():\n    rclpy.init()\n    node = RobotDriver()\n    rclpy.spin(node)\n    node.destroy_node()\n    rclpy.shutdown()</code></pre>",
+        "<p>Com o robô a andar no simulador, o passo seguinte é acrescentar um sensor LiDAR virtual, testar como o robô reage a um obstáculo e, depois, gravar os dados dos sensores para treinar ou afinar um modelo. Os agentes de código podem ajudar a escrever este tipo de boilerplate — no <a href=\"https://blog.djonatan.online/?article=chatgpt-programar-guia\">guia de ChatGPT para programar</a> explicamos como os usar com critério — mas na robótica a regra é mais dura do que no software normal: o simulador não perdoa pressupostos errados, por isso verifica sempre o código gerado antes de o correres.</p>",
+        "<h2>7. O que ainda não se sabe</h2>",
+        "<p>Há perguntas por responder. A AMD não revelou o preço nem os termos do negócio, e ainda não é claro como a plataforma RoSi vai ser integrada na oferta da AMD — nem se continuará disponível para quem usa hardware de outros fabricantes. Também falta saber quando é que os programadores vão ter acesso concreto às ferramentas combinadas. E convém não exagerar o anúncio: a AMD não passou a fabricar robôs. Continua a ser uma fornecedora de computação e de ferramentas — agora com uma camada de simulação que lhe faltava.</p>",
+        "<p>A tendência, porém, é clara: a IA está a sair do chat e a entrar nas máquinas, e quem souber testar software que mexe no mundo físico vai ser cada vez mais preciso. Se a tua empresa está a pensar em automação — do armazém à linha de produção — ou se queres pôr software a trabalhar com hardware real, vê os <a href=\"https://djonatan.online\">serviços em djonatan.online</a> e o <a href=\"https://portfolio.djonatan.online\">portefólio em portfolio.djonatan.online</a>.</p>",
+        "<p>Fontes: o anúncio oficial é da <a href=\"https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/\">AMD Newsroom</a>; os detalhes do produto e da colaboração anterior estão no <a href=\"https://www.therobotreport.com/amd-acquires-robotics-simulation-developer-robotec-ai/\">The Robot Report</a> e no <a href=\"https://siliconangle.com/2026/12/07/amd-buys-robot-testing-startup-robotec-ai-to-push-further-into-physical-ai/\">SiliconANGLE</a>. Foto de capa: braço robótico colaborativo, por Vadim Mazko, Pexels.</p>"
+      ]
+    },
+    {
       "alt": "Foto real do Apple HomeView numa Apple Store: o letreiro 'Welcome, HomeView' e o dispositivo em primeiro plano numa mesa de exposição",
       "body": [
         "<p>A Siri vai ganhar companhia no display da Apple — mas não vai perder o lugar. O código da versão Release Candidate do iOS 27.3, liberada em 7 de dezembro de 2026, ativa uma opção até então escondida que permite usar aplicativos de conversa por voz no HomeView: ChatGPT, Claude, Gemini, Grok, Perplexity e Copilot. A descoberta é do pesquisador de código pdfu e foi confirmada pelo MacRumors. Há um porém: o recurso só começa a valer quando duas atualizações chegarem juntas — o iOS 27.3 no iPhone e o software 27.3 do HomeView, que a Apple ainda nem começou a testar com desenvolvedores.</p>",
@@ -859,6 +901,11 @@
   ],
   "radar": [
     {
+      "title": "AMD compra a Robotec.ai: o que é a \"physical AI\"",
+      "url": "https://blog.djonatan.online/?article=amd-robotec-physical-ai",
+      "text": "Simulação, gémeos digitais e testes hardware-in-the-loop chegam à AMD — e os robôs passam a ser testados em software antes de existirem em hardware. Lê o artigo completo em destaque."
+    },
+    {
       "title": "ChatGPT e Claude chegam ao HomeView com o iOS 27.3",
       "url": "https://blog.djonatan.online/?article=chatgpt-claude-homeview-ios-27-3",
       "text": "O código do iOS 27.3 RC ativa os apps de conversa no display da Apple: ChatGPT, Claude, Gemini e outras chegam ao HomeView — mas a Siri continua no comando."
@@ -891,11 +938,6 @@
       "url": "https://store.steampowered.com/news/app/2694490/view/698783137904199598",
       "title": "Path of Exile 2 1.0: gratuito a 11 de dezembro",
       "text": "A 1.0 completa a campanha com os Atos 5 e 6, traz o Shadow e o Duelist e a liga Conquerors of Wraeclast. Lê o artigo completo em destaque."
-    },
-    {
-      "url": "https://builder.aws.com/content/3MzhUU39lFdDeaFUSJwcZ7ZUzXg/kiro-shared-crews-ai-agents-for-development-teams",
-      "title": "Shared Kiro Crew: uma equipa, um agente, uma memória",
-      "text": "A AWS anunciou no re:Invent 2026 as crews partilhadas do Kiro: memória, skills e horários comuns para toda a equipa. Lê o artigo completo em destaque."
     }
   ]
 }
