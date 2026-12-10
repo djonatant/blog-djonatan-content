@@ -3,6 +3,44 @@
  "updated": "10 de dezembro de 2026",
  "articles": [
   {
+   "id": "unity-6-7-lts",
+   "cat": "Gaming",
+   "title": "Unity 6.7 LTS: o que muda e como atualizar o teu projeto sem partir nada",
+   "dek": "A Unity lançou a 9 de dezembro a última versão da família Unity 6: dois anos de suporte, iluminação global em tempo real sem baking e uma ferramenta que prepara o teu projeto para o Unity 7. Eis o que muda — e o plano seguro para atualizar.",
+   "desc": "Unity 6.7 LTS já saiu: luz em tempo real sem baking, Project Auditor e dois anos de suporte. O que muda e como atualizar o teu projeto sem partir nada.",
+   "date": "10 de dezembro de 2026",
+   "read": "7 min",
+   "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/unity-6-7-lts.jpg",
+   "alt": "Cavaleiro com espada azul luminosa diante de um portal mágico ciano num pátio de pedra ao entardecer, ilustração de um mundo de jogo 3D",
+   "sourceName": "Unity Blog",
+   "sourceUrl": "https://unity.com/blog/unity-6.7-lts-is-now-available",
+   "body": [
+    "<p>A Unity lançou a 9 de dezembro de 2026 o Unity 6.7 LTS (versão 6000.7): a última versão da família Unity 6 e a que a própria empresa recomenda a quem já está no Unity 6. É uma versão LTS — <em>Long-Term Support</em> — com dois anos de correções de bugs e atualizações críticas de plataforma, e é também a ponte oficial para o Unity 7, previsto para o início de 2027. Se fazes jogos em Unity, este é o momento de perceber o que muda e de planear a atualização — com calma e sem partir o projeto.</p>",
+    "<h2>O que é uma versão LTS — e porque é que esta importa</h2>",
+    "<p>Num motor de jogos, a versão que escolhes é uma decisão de produção, não de moda. As versões LTS são as que a Unity suporta durante dois anos com correções regulares, enquanto as versões TECH recebem as novidades primeiro e mudam mais depressa. Para uma equipa a lançar e a operar um jogo, a LTS é a base estável: sabes que os bugs que encontrares vão ser corrigidos sem teres de saltar para uma versão nova a meio do projeto. O 6.7 LTS fecha a família Unity 6 — uma geração que a Unity descreve como a mais rápida e estável que já fez — e é a versão onde deves estar se já estás no Unity 6.</p>",
+    "<h2>O que há de novo no Unity 6.7 LTS</h2>",
+    "<h3>Project Auditor: vê hoje o trabalho da migração para o Unity 7</h3>",
+    "<p>A maior novidade não é um efeito gráfico: é uma ferramenta de preparação. O Unity 7 vai mudar o núcleo do motor para o CoreCLR, a implementação moderna do .NET, e o 6.7 LTS traz o Project Auditor, uma vista nova que identifica as partes do teu projeto que dependem de comportamento específico do Mono — o runtime atual — e assinala o que tens de resolver antes de mudar para o CoreCLR. Em vez de descobrires o trabalho de migração no dia em que atualizas, vês hoje uma lista de tarefas e chegas ao Unity 7 com o caminho feito. É a diferença entre uma migração planeada e uma surpresa.</p>",
+    "<h3>Surface Cache GI: luz indireta em tempo real, sem baking</h3>",
+    "<p>A iluminação global é a segunda grande novidade. O Surface Cache GI traz luz indireta dinâmica em tempo real ao Universal Render Pipeline (URP): a luz salta das superfícies e ilumina a cena enquanto jogas, sem baking de lightmaps e sem teres de criar UVs de lightmap. A Unity diz que a técnica escala das consolas de gama alta ao telemóvel, com foco no maior alcance possível de hardware. Na prática, isto quer dizer cenas com luz que reage quando moves uma luz ou um objeto — uma coisa que até aqui exigia pré-computação ou truques manuais. Junta-se-lhe reflexos em espaço de ecrã (SSR) e um novo modo de tone mapping AgX no URP.</p>",
+    "<h3>Neural Texture Compression: texturas mais pequenas sem perder qualidade</h3>",
+    "<p>A compressão neural de texturas (NTC) usa um modelo treinado para comprimir texturas muito além dos formatos tradicionais, com qualidade quase sem perdas. O resultado é menos memória em tempo de execução e downloads mais pequenos — o que interessa sobretudo em telemóvel e em jogos com muitos conteúdos. É uma daquelas funcionalidades que não se vê, mas que se sente no tamanho do jogo e na fluidez.</p>",
+    "<h3>Unity CLI, iteração mais rápida e UI Toolkit mais maduro</h3>",
+    "<p>O 6.7 LTS continua o trabalho de iteração rápida da família Unity 6: o Enter Play Mode rápido passa a ser a omissão nos projetos novos, e no Unity 7 os recarregamentos de domínio tradicionais desaparecem por completo com o CoreCLR. Há ainda melhorias pedidas há muito tempo, como a serialização nativa de campos Dictionary, que agora se editam diretamente no Inspector sem wrappers feitos à mão. A Unity CLI, uma interface de linha de comandos oficial, permite automatizar builds e tarefas repetitivas — e abrir o projeto aos agentes de código que já usas. Se trabalhas com agentes de IA, vale a pena ler o <a href=\"https://blog.djonatan.online/?article=chatgpt-programar-guia\">guia de como usar o ChatGPT para programar</a>. As compilações de shaders ficam 30% a 70% mais rápidas com a nova opção Fast Build, e o UI Toolkit ganha autoria de interface diretamente na cena, suporte à janela de Animação e um conector para o Figma.</p>",
+    "<h3>Mais plataformas, menos fricção</h3>",
+    "<p>O 6.7 LTS alarga o alcance do motor: há um perfil de build dedicado para o Steam, suporte para os dispositivos XR mais recentes — XREAL AURA e os óculos de realidade virtual da Meta — e builds mais leves para Android e iOS. Na segurança, os projetos novos passam a usar por omissão apenas pacotes conformes com os Unity Core Standards, a iniciativa da Unity para dar mais transparência e confiança ao ecossistema de pacotes. Podes sempre adicionar um pacote não conforme, mas tens de o fazer de forma explícita nas definições do projeto.</p>",
+    "<h2>Como atualizar o teu projeto para o 6.7 LTS, passo a passo</h2>",
+    "<p>Atualizar um motor a meio de um projeto é uma operação de rotina — desde que seja feita com método. Segue estes passos e não saltes nenhum:</p>",
+    "<ol><li>Faz commit de tudo e cria um branch — ou uma cópia — só para a atualização. Nunca atualizes o projeto principal sem rede de segurança.</li><li>Lê o <a href=\"https://unity.com/blog/unity-6.7-lts-is-now-available\">guia de atualização oficial</a> e as notas de lançamento do 6.7. As breaking changes, quando existem, estão lá — e é melhor lê-las antes do que descobri-las depois.</li><li>Instala o Unity 6.7 LTS no Unity Hub sem remover a versão que usas hoje. Podes ter várias versões instaladas em simultâneo.</li><li>Abre uma cópia do projeto no 6.7 — nunca o original. O Unity converte os ficheiros do projeto e não há botão de «voltar atrás».</li><li>Corre o Project Auditor e anota os avisos sobre comportamento específico do Mono. Resolve o que puderes já, e deixa o resto registado para a migração do Unity 7.</li><li>Atualiza os pacotes no Package Manager e confirma que as tuas dependências — e os teus plugins — suportam o 6.7.</li><li>Testa a sério: entra em Play Mode, corre os teus testes e faz uma build de teste para a tua plataforma-alvo.</li><li>Só com a build de teste a funcionar, abre o projeto principal no 6.7 e faz commit da atualização.</li></ol>",
+    "<p>Se algum passo falhar, volta ao branch original e investiga com calma. Uma atualização adiada uma semana custa menos do que um projeto partido na véspera de um lançamento.</p>",
+    "<h2>Devo atualizar já ou esperar?</h2>",
+    "<p>Atualiza já se estás a começar um projeto novo, se já estás no Unity 6 e queres dois anos de suporte garantido, ou se queres ir preparando a migração para o Unity 7 com o Project Auditor. Espera se estás a dias de lançar um jogo — nessa altura congela-se a versão e não se mexe em nada —, se dependes de pacotes sem suporte confirmado para o 6.7, ou se o Project Auditor sinalizar trabalho de Mono que não tens tempo para resolver agora. A regra de ouro é simples: a versão certa é a que deixa a tua equipa a construir o jogo, não a lutar com o motor.</p>",
+    "<h2>O caminho para o Unity 7</h2>",
+    "<p>O Unity 7 chega no início de 2027, com uma pré-visualização a 14 de dezembro, <a href=\"https://gamesbeat.com/unity-6-7-lts-update-completes-unity-6-and-bridges-to-unity-7/\">segundo a GamesBeat</a>, e traz o núcleo modernizado em CoreCLR. A mensagem da Unity é clara: quem já estiver no 6.7 LTS não vai enfrentar um salto com breaking changes, mas sim o passo seguinte num caminho que já está a percorrer. Jogos como o V Rising, da Stunlock Studios, já são construídos em Unity 6 — e o Hollow Knight: Silksong, feito em Unity, recebe amanhã, 11 de dezembro, a expansão gratuita <a href=\"https://blog.djonatan.online/?article=silksong-sea-of-sorrow\">Sea of Sorrow</a>. Se queres acompanhar os anúncios do ano, vê o guia dos <a href=\"https://blog.djonatan.online/?article=the-game-awards-2026\">The Game Awards 2026</a>, cuja cerimónia é esta noite. Para os detalhes técnicos completos, a melhor fonte é <a href=\"https://80.lv/articles/unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-without-baking\">a análise do 80 Level</a>.</p>",
+    "<p>O Unity 6.7 LTS é, ao mesmo tempo, um fecho e um começo: fecha a família Unity 6 com a versão mais completa e estável da geração, e abre o caminho para o Unity 7 com ferramentas concretas de preparação. Instala-o, corre o Project Auditor no teu projeto e decide com dados — não com pressa. E se estás a construir um jogo e precisas de um programador, os meus serviços estão em <a href=\"https://djonatan.online\">djonatan.online</a> e o meu trabalho em <a href=\"https://portfolio.djonatan.online\">portfolio.djonatan.online</a>.</p>"
+   ]
+  },
+  {
    "id": "ciberataques-portugal-justica-epal-11-milhoes",
    "cat": "Segurança",
    "title": "Ciberataques em Portugal: Justiça, EPAL e a alegada fuga de 11 milhões de registos",
@@ -987,6 +1025,11 @@
  ],
  "radar": [
   {
+   "title": "Unity 6.7 LTS: o que muda e como atualizar o teu projeto",
+   "url": "https://blog.djonatan.online/?article=unity-6-7-lts",
+   "text": "Última versão da família Unity 6, com dois anos de suporte, luz em tempo real sem baking e uma ferramenta que prepara o teu projeto para o Unity 7. Lê o guia completo em destaque."
+  },
+  {
    "title": "Ciberataques em Portugal: Justiça, EPAL e 11 milhões de registos",
    "url": "https://blog.djonatan.online/?article=ciberataques-portugal-justica-epal-11-milhoes",
    "text": "23 sites da Justiça desfigurados, a EPAL atacada e um anúncio que alega vender os dados de 11 milhões de portugueses — o que está confirmado e o que deves fazer já."
@@ -1020,10 +1063,6 @@
    "title": "Como usar o ChatGPT para programar: guia prático com Codex",
    "url": "https://blog.djonatan.online/?article=chatgpt-programar-guia",
    "text": "Do chat ao agente: instala o Codex CLI, configura o AGENTS.md e escreve prompts com critérios de aceitação. Lê o artigo completo em destaque."
-  },
-  {
-   "title": "Como criar uma API REST em Laravel 13: guia passo a passo",
-   "url": "https://blog.djonatan.online/?article=api-rest-laravel-13"
   }
  ]
 }
