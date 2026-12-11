@@ -3,6 +3,45 @@
  "updated": "11 de dezembro de 2026",
  "articles": [
   {
+   "id": "ia-para-estudar-guia",
+   "cat": "Inteligência Artificial",
+   "title": "Como usar IA para estudar: guia prático com Gemini Notebook, ChatGPT e prompts que funcionam",
+   "dek": "«IA para estudar» foi a terceira pesquisa de IA que mais cresceu em Portugal em 2026. Neste guia montas um sistema completo: as tuas fontes num caderno, flashcards e testes automáticos, modo tutor para perceber a matéria e uma rotina de revisão de 25 minutos.",
+   "desc": "IA para estudar foi das pesquisas que mais cresceu em Portugal. Guia prático com Gemini Notebook, modo de estudo do ChatGPT, prompts e rotina de revisão.",
+   "date": "11 de dezembro de 2026",
+   "read": "7 min",
+   "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/ia-para-estudar-guia.jpg",
+   "alt": "Ilustração detalhada em azul e ciano de um estudante à secretária com um portátil a mostrar um tutor de IA, rodeado de flashcards, mapa mental, lista de verificação, resumo em áudio, livros e auscultadores",
+   "sourceName": "Tech&Net — Ano em Pesquisa 2026 da Google em Portugal",
+   "sourceUrl": "https://www.techenet.com/2026/12/google-ano-em-pesquisa-2026-portugal/",
+   "body": [
+    "<p>«IA para estudar» foi a terceira pesquisa de inteligência artificial que mais cresceu em Portugal em 2026, segundo o <a href=\"https://www.techenet.com/2026/12/google-ano-em-pesquisa-2026-portugal/\">Ano em Pesquisa 2026 da Google</a> — só atrás de criar imagens e criar vídeos grátis. Faz sentido: estudar é onde a IA rende mais depressa, porque transforma material que já tens (apontamentos, slides, PDFs) em resumos, cartões de memória e testes. Mas há uma diferença enorme entre pedir «faz-me um resumo» e montar um sistema de estudo a sério. Neste guia vais aprender o segundo: um fluxo em quatro passos, com ferramentas gratuitas, que funciona para a escola, para a universidade e para aprenderes uma competência nova por tua conta.</p>",
+    "<p><strong>O que precisas:</strong> uma conta Google (para o Gemini Notebook, o antigo NotebookLM) e/ou uma conta ChatGPT gratuita. Não precisas de pagar nada para começar: os modos de estudo das duas ferramentas estão disponíveis nos planos gratuitos. Precisas, isso sim, do teu material em formato digital — PDFs, slides, apontamentos ou links de vídeos das aulas.</p>",
+    "<h2>Passo 1: junta as fontes certas num só sítio</h2>",
+    "<p>O erro mais comum é perguntar a um chatbot genérico sobre a matéria e confiar na resposta. O modelo não conhece o programa da tua disciplina, o livro que o professor usa nem a forma como o exame é feito — e pode inventar com total confiança. A solução é inverter a lógica: em vez de a IA responder do que «sabe», responde só a partir das tuas fontes.</p>",
+    "<p>É exatamente isso que faz o <strong>Gemini Notebook</strong> (que a Google renomeou a partir do NotebookLM em julho de 2026, mantendo os cadernos e as fontes). Cria um caderno por disciplina ou por tema, carrega os PDFs, os slides, os teus apontamentos e até vídeos do YouTube das aulas, e a partir daí as respostas vêm ancoradas nesse material, com citações que apontam para o trecho original. No plano gratuito cabem dezenas de fontes por caderno, o que chega para um semestre inteiro. Regra prática: fontes oficiais da disciplina primeiro (slides, bibliografia, exames antigos); resumos de terceiros só depois, e sempre com espírito crítico.</p>",
+    "<h2>Passo 2: transforma o material em formatos de estudo</h2>",
+    "<p>Com as fontes carregadas, o painel Studio do Gemini Notebook gera, a partir do mesmo material, os formatos que os estudantes costumavam fazer à mão durante horas: guia de estudo estruturado, cartões didáticos (flashcards), testes de escolha múltipla, mapa mental e até um resumo em áudio em formato de conversa, para ouvires no autocarro ou a caminhar. A ordem que melhor funciona é esta:</p>",
+    "<ol><li><strong>Guia de estudo primeiro</strong> — para teres o mapa do tema: conceitos-chave, definições e como as ideias se ligam.</li><li><strong>Flashcards depois</strong> — para memorizares o que tem de estar na ponta da língua: termos, datas, fórmulas, vocabulário.</li><li><strong>Teste no fim</strong> — para descobrires, antes do exame, o que ainda não sabes. Quando errares, usa o botão de explicação: ele justifica a resposta e cita a fonte, para ires direto ao ponto fraco.</li></ol>",
+    "<p>Este ciclo — mapear, memorizar, testar — é a diferença entre reler apontamentos (que dá uma falsa sensação de saber) e <strong>recuperação ativa</strong>, que é o que realmente fixa a matéria. Se estudas programação, o mesmo princípio aplica-se ao código: no nosso <a href=\"https://blog.djonatan.online/?article=chatgpt-programar-guia\">guia para programar com o ChatGPT e o Codex</a> mostramos como usar a IA para rever e testar em vez de apenas gerar respostas.</p>",
+    "<h2>Passo 3: usa o modo tutor para perceber, não para copiar</h2>",
+    "<p>Para tirar dúvidas e aprender um tema novo passo a passo, usa os modos de estudo dedicados em vez do chat normal. O <a href=\"https://openai.com/index/chatgpt-study-mode/?ref=manuagi\">modo de estudo do ChatGPT</a> foi desenhado com professores e especialistas em pedagogia para fazer o contrário de um chatbot comum: em vez de entregar a resposta, faz perguntas orientadoras, dá pistas, adapta a explicação ao teu nível e verifica o que percebeste com pequenas perguntas ao longo do caminho. No Gemini, o <strong>Aprendizado guiado</strong> (Guided Learning), descrito no <a href=\"https://services.google.com/fh/files/misc/get_started_with_gemini_downloadable_guide-08_2026.pdf\">guia oficial da Google para estudantes</a>, faz o mesmo: conduz-te pelo problema em vez de o resolver por ti.</p>",
+    "<p>Três prompts que funcionam bem em qualquer um dos dois:</p>",
+    "<pre><code>Estou a estudar [tema] para um exame de [nível]. Não me dês a resposta direta: faz-me perguntas uma de cada vez, dá-me pistas quando eu bloquear e só avança quando eu explicar o conceito com as minhas palavras.</code></pre>",
+    "<pre><code>Explica-me [conceito] como se eu tivesse 12 anos, depois outra vez ao nível universitário, e termina com um exemplo prático e um erro comum que os estudantes cometem neste tema.</code></pre>",
+    "<pre><code>Cria um teste de 10 perguntas sobre [tema], uma de cada vez. Espera pela minha resposta, diz-me se está certa e porquê, e no fim faz um resumo dos meus pontos fracos.</code></pre>",
+    "<p>Repara no padrão: contexto (o que estudas e para quê), regra de comportamento (perguntar antes de responder) e verificação (testar no fim). É o mesmo padrão que recomendamos para <a href=\"https://blog.djonatan.online/?article=melhorar-imagens-ecommerce\">trabalhar imagens de ecommerce com IA</a>: a qualidade da resposta depende mais das instruções do que da ferramenta.</p>",
+    "<h2>Passo 4: monta uma rotina de revisão de 25 minutos</h2>",
+    "<p>Ferramentas sem rotina viram brinquedos. Um esquema simples que cabe em qualquer horário:</p>",
+    "<ul><li><strong>Segunda a sexta, 25 minutos:</strong> 10 minutos de flashcards do tema da semana, 10 minutos de teste gerado a partir das fontes, 5 minutos a rever só o que erraste.</li><li><strong>Uma vez por semana:</strong> gera um resumo em áudio do tema mais difícil e ouve-o fora da secretária — a mudança de contexto ajuda a consolidar.</li><li><strong>Na véspera do exame:</strong> nada de matéria nova. Só testes, flashcards dos pontos fracos e o mapa mental para veres o todo.</li></ul>",
+    "<p>Se aprendes uma língua ou uma tecnologia nova por tua conta, troca «disciplina» por «projeto»: um caderno com a documentação oficial, os teus apontamentos e os erros que já cometeste vale mais do que dez tutoriais genéricos. E se usas vários agentes de IA, vale a pena ler como o <a href=\"https://blog.djonatan.online/?article=interoperable-context\">Interoperable Context quer fazer o teu contexto viajar entre ferramentas</a> — os teus materiais de estudo são exatamente o tipo de contexto que não devia ficar preso numa só app.</p>",
+    "<h2>Os limites: o que a IA não faz por ti</h2>",
+    "<p>Três avisos honestos. Primeiro, <strong>toda a IA erra</strong>: mesmo ancorada nas tuas fontes, pode resumir mal ou ligar ideias que não devia. Confirma sempre as respostas importantes no material original — é para isso que servem as citações. Segundo, <strong>regras da escola</strong>: usar IA para perceber e treinar é estudar; entregar trabalho gerado como se fosse teu pode violar as regras da tua instituição e, em exames, é fraude. Terceiro, <strong>privacidade</strong>: não carregues dados pessoais, documentos de identificação nem material confidencial do trabalho nestas ferramentas.</p>",
+    "<p>Usada assim — fontes tuas, formatos de recuperação ativa, modo tutor para perceber e uma rotina curta e regular — a IA deixa de ser um atalho para copiar respostas e passa a ser o que os portugueses andam a procurar no Google: uma forma prática de estudar melhor com o tempo que já tens. Começa hoje com uma disciplina, um caderno e 25 minutos. O resto é repetição.</p>",
+    "<p><em>Fontes: Ano em Pesquisa 2026 da Google para Portugal, via Tech&Net; OpenAI, «Introducing study mode in ChatGPT»; Google, guia «Get started with Gemini» para estudantes (2026). Limites e nomes das funcionalidades podem mudar — confirma na página de cada ferramenta.</em></p>"
+   ]
+  },
+  {
    "id": "bioshock-memento-mori-remake",
    "cat": "Gaming",
    "title": "BioShock está de volta: Memento Mori e o remake do original revelados nos Game Awards",
@@ -1098,6 +1137,11 @@
  ],
  "radar": [
   {
+   "title": "Como usar IA para estudar: guia prático",
+   "url": "https://blog.djonatan.online/?article=ia-para-estudar-guia",
+   "text": "«IA para estudar» foi das pesquisas que mais cresceu em Portugal em 2026. Gemini Notebook, modo tutor do ChatGPT, prompts prontos e uma rotina de revisão de 25 minutos."
+  },
+  {
    "title": "BioShock está de volta: Memento Mori e o remake do original",
    "url": "https://blog.djonatan.online/?article=bioshock-memento-mori-remake",
    "text": "A 2K revelou dois jogos BioShock de uma só vez nos Game Awards: um novo capítulo e o remake do original de 2007, que chega no início de 2028."
@@ -1131,11 +1175,6 @@
    "title": "ChatGPT e Claude chegam ao HomeView com o iOS 27.3",
    "url": "https://blog.djonatan.online/?article=chatgpt-claude-homeview-ios-27-3",
    "text": "O código do iOS 27.3 RC ativa os apps de conversa no display da Apple: ChatGPT, Claude, Gemini e outras chegam ao HomeView — mas a Siri continua no comando."
-  },
-  {
-   "title": "Interoperable Context: o contexto do teu agente passa a viajar contigo",
-   "url": "https://blog.djonatan.online/?article=interoperable-context",
-   "text": "OpenAI, Microsoft, NVIDIA e Notion assinaram uma carta aberta: skills, instruções e bases de conhecimento devem funcionar em qualquer agente — mas a memória fica para trás. Lê o artigo completo em destaque."
   }
  ]
 }
