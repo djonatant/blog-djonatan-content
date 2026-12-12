@@ -3,6 +3,50 @@
  "updated": "12 de dezembro de 2026",
  "articles": [
   {
+   "id": "criar-imagens-com-ia-guia",
+   "cat": "Inteligência Artificial",
+   "title": "Como criar imagens com IA: guia prático de prompts, edição e formatos para publicar",
+   "dek": "«IA para criar imagens» foi a pesquisa de IA que mais cresceu em Portugal em 2026. Este guia mostra o fluxo completo: definir o destino, escrever prompts estruturados, gerar variantes, corrigir só o que está mal e preparar o ficheiro final.",
+   "desc": "Aprende a criar imagens com IA prontas a publicar: prompts estruturados, variantes, edição localizada, formatos, alt text e direitos de utilização.",
+   "date": "12 de dezembro de 2026",
+   "read": "8 min",
+   "img": "https://raw.githubusercontent.com/djonatant/blog-djonatan-content/main/assets/criar-imagens-com-ia-guia.jpg",
+   "alt": "Ilustração detalhada em azul e ciano de um criador ao portátil, de onde sai um vórtice luminoso com uma paisagem de montanhas, fotografias, lentes, camadas de edição e amostras de cor",
+   "sourceName": "OpenAI — documentação de geração e edição de imagens",
+   "sourceUrl": "https://developers.openai.com/api/docs/guides/image-generation?gallery=open&galleryItem=icons",
+   "body": [
+    "<p>«IA para criar imagens» foi a pesquisa de inteligência artificial que mais cresceu em Portugal em 2026, segundo o <a href=\"https://www.techenet.com/2026/12/google-ano-em-pesquisa-2026-portugal/\">Ano em Pesquisa 2026 da Google</a>. A parte difícil já não é gerar uma imagem qualquer: é conseguir uma imagem que sirva mesmo para publicar — com a composição certa, sem mãos estranhas, sem texto inventado e no formato adequado ao sítio onde vai aparecer. A boa notícia é que isso se resolve com método, não com sorte.</p>",
+    "<p>Neste guia vais montar um fluxo completo em cinco passos: definir o objetivo, escrever um prompt estruturado, gerar variantes, corrigir só o que está mal e preparar o ficheiro final. O processo funciona no ChatGPT, no Gemini ou noutro gerador de imagens; o que muda entre ferramentas são os botões, não a lógica. Se o teu caso for uma loja online, complementa este guia com o nosso artigo sobre <a href=\"https://blog.djonatan.online/?article=melhorar-imagens-ecommerce\">como melhorar imagens de ecommerce com IA</a>.</p>",
+    "<h2>Passo 1: decide onde a imagem vai viver</h2>",
+    "<p>Antes do prompt, responde a três perguntas: onde vai ser publicada, em que proporção e com que função. Uma capa de artigo pede normalmente uma imagem horizontal, legível em miniatura e com o assunto reconhecível num relance. Uma publicação para redes sociais pode pedir formato vertical ou quadrado. Uma imagem de produto precisa de fundo limpo e do objeto inteiro visível. Se começares sem isto, o modelo decide por ti — e depois cortas a imagem e perdes metade da cena.</p>",
+    "<p>Define também o que a imagem <strong>não</strong> deve conter. Texto dentro da imagem é o erro clássico: mesmo quando sai legível, costuma ficar desalinhado com a identidade visual e é difícil de corrigir. Na maioria dos casos, gera a cena sem texto e acrescenta títulos, logótipos e chamadas depois, num editor. O mesmo vale para marcas registadas e rostos de pessoas reais: evita pedir imitações e cria uma cena original.</p>",
+    "<h2>Passo 2: escreve o prompt como uma ficha de produção</h2>",
+    "<p>Um prompt fraco descreve um tema. Um prompt bom descreve uma cena. A estrutura que melhor funciona tem seis blocos: <strong>assunto, ação ou contexto, ambiente, estilo, luz e composição</strong>. Junta ainda as restrições no fim. Por exemplo, em vez de «uma imagem de tecnologia», escreve:</p>",
+    "<pre><code>Ilustração editorial detalhada de uma programadora a rever uma aplicação\nnum portátil, numa secretária clara junto a uma janela. Ao lado, um\ntelemóvel mostra a mesma interface. Paleta azul e ciano sobre fundo\nbranco, luz natural suave, profundidade de campo moderada, composição\nhorizontal 16:9 com espaço livre à esquerda. Sem texto, sem logótipos,\nsem marcas de água.</code></pre>",
+    "<p>Repara no que este prompt faz: diz quem aparece, o que está a fazer, onde, com que cores, com que luz e onde deve ficar o espaço livre. Cada bloco elimina uma decisão aleatória do modelo. Se queres fotografia em vez de ilustração, troca o estilo por indicações fotográficas concretas — «fotografia documental, lente de 35 mm, luz de janela, cores naturais» — em vez de escreveres apenas «realista», que é uma palavra vaga e produz muitas vezes aquele brilho artificial típico das imagens geradas.</p>",
+    "<h3>Três modelos de prompt para reutilizar</h3>",
+    "<p><strong>Capa de artigo:</strong> «Ilustração editorial detalhada de [assunto] em [ambiente], [ação principal], paleta [cores] sobre fundo claro, luz suave, composição horizontal 16:9, assunto principal à direita e espaço livre à esquerda, sem texto nem logótipos.»</p>",
+    "<p><strong>Produto ou serviço:</strong> «Fotografia de [produto] sobre [superfície], fundo [cor] limpo, luz difusa de estúdio, sombras suaves, objeto inteiro visível e centrado, espaço livre acima para título, sem pessoas, sem texto, sem marcas de água.»</p>",
+    "<p><strong>Redes sociais:</strong> «[Estilo] de [assunto] em [ambiente], composição vertical 4:5, assunto grande e reconhecível em miniatura, contraste forte, fundo simples, espaço livre no terço superior, sem texto.» Guardar estes modelos num documento poupa tempo e mantém consistência visual entre publicações — a mesma lógica de reutilizar bons pedidos que usamos no guia sobre <a href=\"https://blog.djonatan.online/?article=chatgpt-programar-guia\">como usar o ChatGPT para programar</a>.</p>",
+    "<h2>Passo 3: gera variantes e escolhe com critérios</h2>",
+    "<p>Não julgues o prompt pela primeira imagem. Gera três ou quatro variantes e compara-as lado a lado com uma lista curta de critérios: o assunto percebe-se em miniatura? Há mãos, olhos ou objetos deformados? Algum elemento importante ficou cortado? A luz e as cores combinam com o resto da página? Existe espaço para o título, se for preciso? Esta triagem demora um minuto e evita o erro mais comum: publicar a primeira imagem «mais ou menos» porque já se gastou tempo nela.</p>",
+    "<p>Se todas as variantes falharem no mesmo ponto, o problema está no prompt, não na sorte. Corrige um bloco de cada vez — primeiro a composição, depois o estilo, depois os detalhes — para saberes o que produziu a melhoria. Mudar tudo ao mesmo tempo transforma o processo numa lotaria e não aprendes nada para a próxima imagem.</p>",
+    "<h2>Passo 4: edita só o que está mal</h2>",
+    "<p>Quando uma variante está quase certa, não voltes ao início. As ferramentas atuais permitem editar uma imagem existente com instruções em linguagem natural e, em muitos casos, selecionar apenas a zona a alterar. A <a href=\"https://developers.openai.com/api/docs/guides/image-generation?gallery=open&amp;galleryItem=icons\">documentação da OpenAI sobre geração de imagens</a> descreve precisamente estes dois modos: gerar de raiz a partir de um prompt e editar imagens existentes, no todo ou em parte. Na prática, pedidos curtos e localizados funcionam melhor:</p>",
+    "<ul><li>«Mantém a cena e substitui apenas o fundo por uma parede branca lisa.»</li><li>«Remove o objeto no canto inferior direito e reconstrói a secretária nesse ponto.»</li><li>«Alarga a imagem para a esquerda, mantendo o mesmo estilo e a mesma luz.»</li><li>«Torna as cores mais naturais e reduz o brilho artificial da pele.»</li></ul>",
+    "<p>Começar cada pedido por «mantém» ou «altera apenas» ajuda a preservar o que já estava bem. E guarda sempre a versão anterior: se uma edição piorar a imagem, voltas atrás sem perder o trabalho. Este hábito de iterar sobre uma base estável é o mesmo que torna útil um tutor de IA no estudo, como mostramos no guia sobre <a href=\"https://blog.djonatan.online/?article=ia-para-estudar-guia\">como usar IA para estudar</a>: pequenas correções dirigidas rendem mais do que recomeçar do zero.</p>",
+    "<h2>Passo 5: prepara o ficheiro antes de publicar</h2>",
+    "<p>A imagem aprovada ainda não está pronta. Primeiro, confirma as dimensões: não publiques um ficheiro gigante onde ele vai aparecer pequeno, nem uma imagem pequena esticada num ecrã grande. Depois, exporta num formato adequado — WebP ou AVIF para a web, com JPEG como alternativa quando precisas de compatibilidade máxima — e comprime sem destruir detalhe. O objetivo é uma página rápida com uma imagem nítida, não o ficheiro original do gerador.</p>",
+    "<p>Por fim, trata dos metadados. Dá ao ficheiro um nome descritivo, como <code>criar-imagens-com-ia-guia.jpg</code>, e escreve um texto alternativo que descreva a imagem para quem não a consegue ver. A Google recomenda exatamente isto nas suas <a href=\"https://developers.google.com/search/docs/appearance/google-images?visit_id=637985658589136320-184065816&amp;rd=1\">boas práticas de SEO para imagens</a>: elementos HTML normais, nomes de ficheiro descritivos e texto alternativo útil, sem encher o alt de palavras-chave. Se a imagem for decorativa, o alt deve ficar vazio; se transmite informação, deve dizê-la em uma frase.</p>",
+    "<h2>Direitos, pessoas e transparência</h2>",
+    "<p>Três cuidados finais. Primeiro, lê as condições da ferramenta que usas: os direitos de utilização comercial variam entre planos e serviços, e a responsabilidade de confirmar é tua. Segundo, não uses imagens geradas para fazer passar por real algo que não aconteceu — sobretudo pessoas, produtos e acontecimentos noticiosos. Terceiro, quando a imagem ilustra um artigo ou uma campanha, sê transparente se o contexto o exigir; uma legenda simples como «ilustração gerada por IA» resolve a ambiguidade sem estragar a leitura.</p>",
+    "<p>Também vale a pena guardar o prompt final junto do ficheiro publicado. Daqui a uns meses, quando precisares de uma imagem irmã para o mesmo tema, esse registo vale mais do que a memória: reutilizas a estrutura, mudas o assunto e manténs a identidade visual. É a diferença entre gerar imagens soltas e construir uma biblioteca visual coerente.</p>",
+    "<h2>Checklist rápida</h2>",
+    "<ol><li>Define destino, proporção e função antes do prompt.</li><li>Escreve a cena em seis blocos: assunto, ação, ambiente, estilo, luz e composição.</li><li>Pede sem texto nem logótipos e acrescenta-os depois, se forem precisos.</li><li>Gera três ou quatro variantes e escolhe com critérios, incluindo a miniatura.</li><li>Corrige com edições localizadas, um bloco de cada vez, guardando versões.</li><li>Exporta no tamanho certo, comprime e usa WebP ou AVIF na web.</li><li>Nome de ficheiro descritivo e texto alternativo honesto.</li><li>Confirma direitos de utilização e guarda o prompt final.</li></ol>",
+    "<p>Com este fluxo, criar imagens com IA deixa de ser uma sequência de tentativas e passa a ser um processo repetível: decides, descreves, comparas, corriges e publicas. É também a forma mais rápida de perceberes os limites da ferramenta — e de gastares o teu tempo onde ele rende, que é na escolha e no acabamento, não em gerar dezenas de variantes à espera de um acidente feliz.</p>"
+   ]
+  },
+  {
    "id": "game-awards-2026-vencedores-gta-vi",
    "cat": "Gaming",
    "title": "GTA VI é o Jogo do Ano nos Game Awards 2026: os 8 troféus e a lista completa de vencedores",
@@ -1211,6 +1255,11 @@
  ],
  "radar": [
   {
+   "title": "Como criar imagens com IA: guia prático",
+   "url": "https://blog.djonatan.online/?article=criar-imagens-com-ia-guia",
+   "text": "A pesquisa de IA que mais cresceu em Portugal em 2026, com método: prompts estruturados, variantes, edição localizada e o ficheiro final pronto a publicar."
+  },
+  {
    "title": "GTA VI é o Jogo do Ano nos Game Awards 2026",
    "url": "https://blog.djonatan.online/?article=game-awards-2026-vencedores-gta-vi",
    "text": "Oito troféus para a Rockstar, incluindo Direção, Narrativa e a Voz dos Jogadores. Só a Direção de Arte escapou, para Zelda: Ocarina of Time. Vê a lista completa de vencedores."
@@ -1244,11 +1293,6 @@
    "title": "Ciberataques em Portugal: Justiça, EPAL e 11 milhões de registos",
    "url": "https://blog.djonatan.online/?article=ciberataques-portugal-justica-epal-11-milhoes",
    "text": "23 sites da Justiça desfigurados, a EPAL atacada e um anúncio que alega vender os dados de 11 milhões de portugueses — o que está confirmado e o que deves fazer já."
-  },
-  {
-   "title": "The Game Awards 2026: a que horas ver em Portugal",
-   "url": "https://blog.djonatan.online/?article=the-game-awards-2026",
-   "text": "GTA VI lidera com 9 nomeações e há seis candidatos a Jogo do Ano. A cerimónia é amanhã às 00h30 em Portugal — vê onde acompanhar e os anúncios esperados."
   }
  ]
 }
